@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Projeto Vitrine · App da loja</title>
+<meta name="description" content="Proposta do aplicativo iOS e Android da loja: como funciona, perguntas, pacotes e próximos passos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: documento em seções empilhadas; cada seção = 1 folha A4 em pé na impressão */
+:root{
+  --bg:#f6f5f2; --card:#ffffff; --ink:#1b1d24; --mut:#5d6170; --line:#e3e1dc;
+  --acc:#8c2f4b; --acc-soft:#f6e9ee; --ok:#2f6f5e; --ok-soft:#e5f1ec;
+  --display:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:860px;margin:0 auto;padding-block:24px 48px}
+h1,h2,h3{text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:28px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+h3{font-size:16px;margin:0 0 4px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 18px;max-width:62ch}
+section.pg{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;margin:0 0 20px}
+/* capa */
+section.pg.cover{background:var(--ink);color:#fff;border:0;position:relative;overflow:hidden;min-height:460px;display:flex;flex-direction:column;justify-content:flex-end}
+.cover .eyebrow{color:#e8b7c6}
+.cover h1{font-family:var(--display);font-weight:600;font-size:54px;line-height:1.02;margin:0 0 12px;letter-spacing:-.02em}
+.cover p{color:#c9cbd3;max-width:52ch;margin:0}
+.cover .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 12px;font-size:13px}
+.phone{position:absolute;right:40px;top:40px;width:150px;height:300px;border-radius:28px;border:2px solid rgba(255,255,255,.35);padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.phone i{display:block;border-radius:10px;background:rgba(255,255,255,.1)}
+.phone .h{height:118px;background:linear-gradient(160deg,#8c2f4b,#3b1a26)}
+.phone .r{display:flex;gap:8px}.phone .r i{flex:1;height:64px}
+.phone .b{height:26px;border-radius:999px;background:#fff}
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card);min-width:0}
+.ico{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--acc);color:var(--acc);display:grid;place-items:center;margin-bottom:10px;background:var(--acc-soft)}
+.ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card p{margin:0;color:var(--mut);font-size:14px}
+/* fluxos */
+.flow{margin:18px 0 0;border:1px solid var(--line);border-radius:16px;padding:16px;break-inside:avoid}
+.flow .head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.flow .n{font-size:12px;font-weight:600;color:#fff;background:var(--acc);border-radius:999px;padding:2px 9px}
+.flow p{margin:0 0 6px;color:var(--mut);font-size:14px}
+.svgbox{overflow-x:auto}
+.svgbox svg{display:block;width:100%;min-width:640px;height:auto}
+.swipe{display:none;font-size:12.5px;color:var(--acc);font-weight:600;margin:4px 0 0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend b{display:inline-block;width:26px;border-top:2.5px solid var(--acc)}
+.legend b.d{border-top:2px dashed var(--mut)}
+/* questionário */
+.how{background:var(--ok-soft);border-radius:14px;padding:14px 16px;font-size:14px;margin:0 0 14px}
+.how b{color:var(--ok)}
+.tema{margin:22px 0 6px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:10px}
+.tema:after{content:"";flex:1;border-top:1px solid var(--line)}
+.q{display:grid;grid-template-columns:34px 1fr;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.q:last-child{border-bottom:0}
+.qn{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:12.5px;font-weight:600}
+.qt{font-weight:500}
+.ops{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.op{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-size:13.5px;cursor:pointer;background:#fff}
+.op input{accent-color:var(--acc);margin:0}
+.op .l{font-weight:600;color:var(--acc)}
+.op:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+textarea{grid-column:2;width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;resize:vertical;background:#fff;color:var(--ink);margin-top:4px}
+textarea:focus,.op:focus-within{outline:2px solid var(--acc);outline-offset:1px}
+.send{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:16px;padding:12px 14px;margin-top:18px}
+.btn{border:0;border-radius:999px;padding:10px 18px;font:600 14px var(--sans);cursor:pointer;background:#fff;color:var(--ink)}
+.btn.sec{background:transparent;color:#fff;border:1px solid #6b6f7d}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn:focus-visible{outline:2px solid #e8b7c6;outline-offset:2px}
+#msg{font-size:13px;color:#c9cbd3}
+/* pacotes */
+.pk{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
+.pc{border:1px solid var(--line);border-radius:18px;padding:20px;position:relative;min-width:0}
+.pc.rec{border:2px solid var(--acc);box-shadow:0 10px 30px -18px rgba(140,47,75,.55)}
+.badge{position:absolute;top:-12px;left:18px;background:var(--acc);color:#fff;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px}
+.price{font-family:var(--display);font-size:38px;font-weight:600;letter-spacing:-.02em;margin:2px 0 10px}
+.price small{font-family:var(--sans);font-size:13px;color:var(--mut);font-weight:400}
+ul.ck{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14px}
+ul.ck li{display:grid;grid-template-columns:20px 1fr;gap:6px}
+ul.ck li:before{content:"";width:16px;height:16px;margin-top:3px;border-radius:50%;background:var(--ok-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-5' fill='none' stroke='%232f6f5e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.no{font-size:13px;color:var(--mut);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.tbl{overflow-x:auto;margin-top:6px}
+.cond{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.cond .card h3{font-size:14px}
+/* prazo */
+.tl{display:grid;gap:0;margin-top:8px}
+.st{display:grid;grid-template-columns:110px 26px 1fr;gap:12px;align-items:start}
+.st .w{font-weight:600;font-size:13.5px;padding-top:2px}
+.st .dot{position:relative;height:100%}
+.st .dot:before{content:"";position:absolute;left:8px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.st .dot:after{content:"";position:absolute;left:13px;top:19px;bottom:-5px;border-left:2px solid var(--line)}
+.st:last-child .dot:after{display:none}
+.st .t{padding-bottom:16px}
+.st .t p{margin:0;color:var(--mut);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.steps .card{text-align:left}
+.steps .k{font-family:var(--display);font-size:30px;color:var(--acc);line-height:1}
+.foot{text-align:center;color:var(--mut);font-size:12.5px;margin-top:8px}
+@media (max-width:720px){
+  section.pg{padding:22px 18px;border-radius:16px}
+  .cover{min-height:420px}.cover h1{font-size:38px}
+  .phone{right:-30px;top:24px;opacity:.5}
+  .grid3,.pk,.cond,.steps{grid-template-columns:1fr}
+  .st{grid-template-columns:84px 22px 1fr;gap:8px}
+  h2{font-size:24px}
+  .swipe{display:block}
+}
+@media (prefers-reduced-motion:no-preference){.op{transition:background .15s,border-color .15s}}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  body{background:#fff;padding:0;font-size:12.5px}
+  .wrap{max-width:none;padding:0}
+  section.pg{border:0;border-radius:0;padding:0;margin:0;break-after:page}
+  section.pg:last-of-type{break-after:auto}
+  section.pg.cover{min-height:265mm;border-radius:18px;padding:16mm}
+  section.pg.junto{break-after:auto;margin-bottom:10mm}
+  .send{display:none}
+  .svgbox svg{min-width:0}
+  textarea{min-height:34px;border:0;border-bottom:1px solid #bbb;border-radius:0}
+  .q{padding:7px 0}
+  .op{padding:3px 10px 3px 5px;font-size:12px}
+  .flow{padding:10px 12px;margin-top:10px}
+  .card{padding:14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- CAPA -->
+<section class="pg cover">
+  <div class="phone" aria-hidden="true"><i class="h"></i><div class="r"><i></i><i></i></div><div class="r"><i></i><i></i></div><i class="b"></i></div>
+  <p class="eyebrow">Proposta · Novembro de 2026</p>
+  <h1>Projeto Vitrine</h1>
+  <p>O aplicativo da sua loja de bolsas para iPhone e Android, ligado à sua Nuvemshop: a coleção em fotos grandes, compra em poucos toques.</p>
+  <div class="meta"><span class="chip">📱 iOS + Android</span><span class="chip">🛍️ Integrado à Nuvemshop</span><span class="chip">⏱️ 6 a 8 semanas</span></div>
+</section>
+
+<!-- RESUMO -->
+<section class="pg junto">
+  <p class="eyebrow">Em resumo</p>
+  <h2>Um app, duas lojas, nenhum retrabalho</h2>
+  <p class="lead">O app usa a sua Nuvemshop como base. Vocês continuam cadastrando produtos, fotos e preços como hoje, e tudo aparece no app sozinho.</p>
+  <div class="grid3">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></div>
+      <h3>O que é</h3><p>App próprio da marca na App Store e no Google Play, com vitrine, categorias, busca, favoritos e cesta.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12.5h-13z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div>
+      <h3>Como vende</h3><p>O pagamento usa o checkout seguro da Nuvemshop (Pix, cartão, boleto e frete). O pedido cai no painel que vocês já usam.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c2.4.2 4.2 1.8 4.9 4.7"/></svg></div>
+      <h3>Quem faz o quê</h3><p><b>Loja:</b> produtos e contas das lojas. <b>Designer:</b> telas e ícones. <b>Desenvolvedor:</b> app, integração, publicação e suporte.</p></div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="pg" id="fluxos">
+  <p class="eyebrow">Como o app vai funcionar</p>
+  <h2>O caminho da sua cliente, do início ao pedido</h2>
+  <p class="lead">Primeiro a visão geral, depois cada etapa em detalhe. Linha contínua é o caminho principal; tracejada é opcional ou depende da sua escolha nas perguntas.</p>
+  <div class="legend"><span><b></b> caminho principal</span><span><b class="d"></b> opcional / a definir</span><span>◆ escolha da cliente</span></div>
+  <div id="flows"></div>
+</section>
+
+<!-- PERGUNTAS -->
+<section class="pg" id="perguntas">
+  <p class="eyebrow">Perguntas</p>
+  <h2>Para fecharmos a primeira versão</h2>
+  <p class="lead">São perguntas rápidas. Com as respostas eu envio a proposta final com prazo exato.</p>
+  <div class="how"><b>Como responder:</b> marque aqui mesmo, escreva seu nome e toque em <b>Enviar respostas</b>. Pode pular o que não souber agora.</div>
+  <label class="q" style="display:block"><span class="qt">Seu nome</span><input id="nome" type="text" autocomplete="name" placeholder="Como posso te chamar" style="width:100%;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--ink)"></label>
+  <div id="qs"></div>
+  <div class="send"><button class="btn" id="enviar" type="button">Enviar respostas</button><button class="btn sec" id="copiar" type="button">Copiar</button><span id="msg" role="status">Toque em Enviar quando terminar.</span></div>
+</section>
+
+<!-- PACOTES -->
+<section class="pg" id="pacotes">
+  <p class="eyebrow">Investimento</p>
+  <h2>Escolha o pacote da primeira versão</h2>
+  <p class="lead">Os dois incluem a publicação nas duas lojas e 30 dias de suporte após o lançamento.</p>
+  <div class="pk">
+    <div class="pc rec"><span class="badge">Recomendado</span>
+      <h3>MVP</h3><div class="price">R$ 3.000 <small>valor único</small></div>
+      <ul class="ck">
+        <li>Início com fotos grandes da coleção</li>
+        <li>Categorias e grade com 1, 2 ou 4 colunas</li>
+        <li>Página do produto com fotos, cor, preço e estoque</li>
+        <li>Busca e favoritos</li>
+        <li>Cesta e pagamento pelo checkout Nuvemshop</li>
+        <li>Botão de atendimento pelo WhatsApp</li>
+        <li>Publicação na App Store e no Google Play</li>
+        <li>2 rodadas de ajuste</li>
+      </ul></div>
+    <div class="pc">
+      <h3>Enxuto</h3><div class="price">R$ 2.500 <small>valor único</small></div>
+      <ul class="ck">
+        <li>Início, categorias, grade e produto</li>
+        <li>Cesta e pagamento pelo checkout Nuvemshop</li>
+        <li>Publicação na App Store e no Google Play</li>
+        <li>1 rodada de ajuste</li>
+      </ul>
+      <p class="no">Busca, favoritos e WhatsApp podem entrar depois, na fase 2.</p></div>
+  </div>
+  <h3 style="margin-top:24px">Fase 2 · opcional, depois do lançamento</h3>
+  <div class="tbl"><table>
+    <tr><th>Função</th><th style="text-align:right">Valor</th></tr>
+    <tr><td>Notificações no celular (lançamentos e promoções)</td><td class="v">R$ 400</td></tr>
+    <tr><td>Login e conta da cliente</td><td class="v">R$ 800</td></tr>
+    <tr><td>Cupons e promoções dentro do app</td><td class="v">R$ 500</td></tr>
+    <tr><td>"Avise-me quando chegar" para produtos esgotados</td><td class="v">R$ 300</td></tr>
+    <tr><td>Rastreio do pedido no app</td><td class="v">R$ 400</td></tr>
+  </table></div>
+  <div class="cond">
+    <div class="card"><h3>Pagamento</h3><p>50% na assinatura do contrato e 50% na publicação nas lojas.</p></div>
+    <div class="card"><h3>Manutenção</h3><p>Opcional: R$ 200/mês para atualizações exigidas pelas lojas, correções e pequenos ajustes.</p></div>
+    <div class="card"><h3>Não incluso</h3><p>Design (vem da sua equipe), taxas Apple (US$ 99/ano) e Google (US$ 25 uma vez) e o plano Nuvemshop.</p></div>
+  </div>
+</section>
+
+<!-- PRAZO E PRÓXIMOS PASSOS -->
+<section class="pg" id="prazo">
+  <p class="eyebrow">Prazo estimado</p>
+  <h2>6 a 8 semanas até as lojas</h2>
+  <p class="lead">Contadas a partir do recebimento do design e dos acessos à Nuvemshop e às contas das lojas.</p>
+  <div class="tl">
+    <div class="st"><div class="w">Semana 1</div><div class="dot"></div><div class="t"><h3>Base e integração</h3><p>App configurado e lendo produtos, fotos e estoque da Nuvemshop.</p></div></div>
+    <div class="st"><div class="w">Semanas 2–4</div><div class="dot"></div><div class="t"><h3>Telas</h3><p>Início, categorias, produto, busca, favoritos e cesta, seguindo o design. Você acompanha pelo celular.</p></div></div>
+    <div class="st"><div class="w">Semana 5</div><div class="dot"></div><div class="t"><h3>Pagamento e testes</h3><p>Checkout, compra de teste e rodada de ajustes.</p></div></div>
+    <div class="st"><div class="w">Semanas 6–8</div><div class="dot"></div><div class="t"><h3>Publicação</h3><p>Envio para a App Store e o Google Play. A análise das lojas leva de alguns dias a 2 semanas.</p></div></div>
+  </div>
+  <p class="eyebrow" style="margin-top:24px">Próximos passos</p>
+  <div class="steps">
+    <div class="card"><div class="k">1</div><h3>Responda</h3><p>As perguntas desta página, por aqui ou pelo WhatsApp.</p></div>
+    <div class="card"><div class="k">2</div><h3>Proposta final</h3><p>Escopo, pacote e datas fechados com base nas respostas.</p></div>
+    <div class="card"><div class="k">3</div><h3>Contrato</h3><p>Assinatura e 50% de entrada.</p></div>
+    <div class="card"><div class="k">4</div><h3>Início</h3><p>Acessos liberados e desenvolvimento começa.</p></div>
+  </div>
+  <p class="foot">Projeto Vitrine · proposta válida por 30 dias</p>
+</section>
+
+</div>
+<script>
+/* ---------- Perguntas ---------- */
+const Q = [
+ {tema:"O negócio"},
+ {t:"O que vocês mais esperam do app?", ops:["Vender mais","Fidelizar clientes","Fortalecer a marca","Tudo isso"]},
+ {t:"Hoje, onde vocês mais vendem?", ops:["Site Nuvemshop","Instagram","WhatsApp","Loja física"], multi:1},
+ {t:"Quantos pedidos por mês, mais ou menos?", ops:["Até 50","50 a 200","Mais de 200"]},
+ {t:"Tem algum app de outra marca que vocês gostam? Qual?", txt:1},
+ {tema:"Sua Nuvemshop"},
+ {t:"Quem administra a conta da Nuvemshop e pode liberar o acesso de integração?", txt:1},
+ {t:"Quantos produtos e categorias, mais ou menos? Usam variação de cor?", txt:1},
+ {t:"As fotos estão em boa resolução para tela cheia?", ops:["Sim","Parte delas","Ainda não"]},
+ {t:"Formas de pagamento que usam:", ops:["Pix","Cartão","Boleto"], multi:1},
+ {t:"Usam cupons ou promoções que precisam aparecer no app?", ops:["Sim","Não"]},
+ {tema:"O que o app faz"},
+ {t:"Como a cliente finaliza a compra?", ops:["Checkout Nuvemshop","WhatsApp com a cesta","Os dois"]},
+ {t:"O que precisa estar no lançamento?", ops:["Busca","Favoritos","Botão WhatsApp","Notificações","Login/conta"], multi:1},
+ {t:"Algo essencial que não apareceu nesta proposta?", txt:1},
+ {tema:"Design e estilo"},
+ {t:"Estilo preferido:", ops:["Minimalista (foto grande, pouco texto)","Moderno (cards, ícones com borda, cor)","Misto"]},
+ {t:"Menu do app:", ops:["Barra embaixo (início, busca, favoritos, cesta)","Menu lateral"]},
+ {t:"Quem faz o design e quando entrega? Em qual ferramenta (ex.: Figma)?", txt:1},
+ {t:"O design vai incluir ícone do app e tela de abertura?", ops:["Sim","Não","Não sei"]},
+ {tema:"Lojas de aplicativo"},
+ {t:"As contas Apple e Google ficarão em nome de:", ops:["Empresa (CNPJ)","Pessoa física","Já existem"]},
+ {t:"A empresa tem número D-U-N-S? (a Apple pede para conta de empresa; é gratuito)", ops:["Sim","Não","Não sei"]},
+ {t:"Já existe política de privacidade publicada? (as duas lojas exigem)", ops:["Sim","Não"]},
+ {tema:"Prazo e combinados"},
+ {t:"Há uma data desejada para o lançamento (campanha, data especial)?", txt:1},
+ {t:"Pacote de interesse:", ops:["MVP R$ 3.000","Enxuto R$ 2.500","Quero conversar"]},
+ {t:"Interesse na manutenção mensal (R$ 200/mês)?", ops:["Sim","Decidir depois"]},
+ {t:"Posso mostrar o app no meu portfólio (imagens, sem dados da empresa)?", ops:["Sim","Não"]}
+];
+const L = "ABCDEFG";
+let n = 0;
+document.getElementById("qs").innerHTML = Q.map(q => {
+  if (q.tema) return `<div class="tema">${q.tema}</div>`;
+  n++; q.n = n;
+  const corpo = q.txt
+    ? `<textarea id="q${n}" aria-label="Resposta ${n}" placeholder="Sua resposta"></textarea>`
+    : `<div class="ops" role="group" aria-label="Pergunta ${n}">${q.ops.map((o,i)=>
+        `<label class="op"><input type="${q.multi?"checkbox":"radio"}" name="q${n}" value="${L[i]}"> <span class="l">${L[i]}</span> ${o}</label>`).join("")}${q.multi?`<span style="font-size:12.5px;color:var(--mut);align-self:center">pode marcar mais de uma</span>`:""}</div>`;
+  return `<div class="q"><div class="qn">${n}</div><div class="qt">${q.t}</div>${corpo}</div>`;
+}).join("");
+
+// 📨 Envio das respostas por e-mail (FormSubmit). DESTINO: o e-mail ou o código que o FormSubmit dá após a 1ª confirmação.
+const DESTINO = "msamuelmuniz@gmail.com";
+function respostas(){
+  const linhas = ["Respostas · Projeto Vitrine"];
+  const nome = document.getElementById("nome").value.trim();
+  if (nome) linhas.push("Nome: " + nome);
+  Q.filter(q=>q.n).forEach(q => {
+    let r;
+    if (q.txt) r = document.getElementById("q"+q.n).value.trim();
+    else r = [...document.querySelectorAll(`input[name=q${q.n}]:checked`)].map(i=>`${i.value} (${q.ops[L.indexOf(i.value)]})`).join(", ");
+    linhas.push(`${q.n}. ${r || "—"}`);
+  });
+  return linhas.join("\n");
+}
+document.getElementById("enviar").addEventListener("click", async () => {
+  const b = document.getElementById("enviar"), msg = document.getElementById("msg");
+  if (!DESTINO) { msg.textContent = "Envio ainda não configurado: use Copiar e cole no WhatsApp."; return; }
+  b.disabled = true; msg.textContent = "Enviando…";
+  try {
+    const r = await fetch("https://formsubmit.co/ajax/" + DESTINO, { method:"POST",
+      headers:{ "Content-Type":"application/json", "Accept":"application/json" },
+      body: JSON.stringify({ _subject:"Respostas · Projeto Vitrine", _template:"box", _captcha:"false",
+        nome: document.getElementById("nome").value.trim() || "(sem nome)", respostas: respostas() }) });
+    const j = await r.json().catch(()=>({}));
+    if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status);
+    b.textContent = "Enviado ✓"; msg.textContent = "Recebi suas respostas, obrigado! Em breve mando a proposta final.";
+  } catch (e) {
+    b.disabled = false; msg.textContent = "Não consegui enviar agora. Toque em Copiar e cole no WhatsApp.";
+  }
+});
+document.getElementById("copiar").addEventListener("click", () => {
+  const txt = respostas(), msg = document.getElementById("msg");
+  const falha = () => { const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); msg.textContent="Selecionei o texto: use Copiar do celular."; };
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>{ msg.textContent="Copiado! Agora é só colar no WhatsApp."; }, falha); else falha();
+});
+
+/* ---------- Fluxos (SVG limpo) ---------- */
+const F = [
+ {t:"Visão geral", d:"A cliente abre o app, encontra a bolsa, coloca na cesta e paga. O pedido aparece no seu painel Nuvemshop.",
+  nos:[
+   {k:'p',x:80,y:130,w:120,h:52,txt:"Abre o app"},
+   {k:'s',x:240,y:130,w:150,h:68,txt:"Início\nfotos da coleção"},
+   {k:'s',x:420,y:70,w:150,h:58,txt:"Categorias"},
+   {k:'s',x:420,y:195,w:150,h:58,txt:"Busca"},
+   {k:'s',x:600,y:130,w:150,h:68,txt:"Grade\n1 · 2 · 4 colunas"},
+   {k:'s',x:790,y:130,w:170,h:74,txt:"Produto\nfotos, cor, preço"},
+   {k:'s',x:790,y:405,w:150,h:68,txt:"Cesta\nitens + total"},
+   {k:'d',x:590,y:405,w:170,h:110,txt:"Como\nfinalizar?"},
+   {k:'a',x:360,y:335,w:210,h:62,txt:"Checkout Nuvemshop\nPix, cartão, boleto"},
+   {k:'a',x:360,y:480,w:210,h:62,txt:"WhatsApp da loja\ncom a cesta pronta",dash:1},
+   {k:'p',x:105,y:405,w:170,h:66,txt:"Pedido no seu\npainel Nuvemshop"},
+   {k:'a',x:925,y:262,w:130,h:56,txt:"♡ Favoritos",dash:1},
+   {k:'n',x:220,y:262,w:230,h:58,txt:"Você cadastra na Nuvemshop\ne aparece no app sozinho"}],
+  setas:[[0,'r',1,'l',{}],[1,'r',2,'l',{via:[[325,130],[325,70]]}],[1,'r',3,'l',{via:[[325,130],[325,195]]}],
+   [2,'r',4,'l',{via:[[515,70],[515,130]]}],[3,'r',4,'l',{via:[[515,195],[515,130]]}],[4,'r',5,'l',{}],
+   [5,'r',11,'t',{dash:1,via:[[925,130]]}],[5,'b',6,'t',{rot:"Adicionar"}],[6,'l',7,'r',{}],
+   [7,'t',8,'r',{rot:"Checkout",via:[[590,335]]}],[7,'b',9,'r',{dash:1,rot:"WhatsApp",via:[[590,480]]}],
+   [8,'l',10,'r',{via:[[225,335],[225,405]]}],[9,'l',10,'r',{dash:1,via:[[225,480],[225,405]]}],[12,'r',4,'b',{dash:1,via:[[600,262]]}]]},
+ {t:"Encontrar a bolsa", d:"Quem já sabe o que quer usa a busca; quem quer passear escolhe uma categoria. A grade muda entre 1, 2 ou 4 colunas.",
+  nos:[
+   {k:'p',x:75,y:285,w:120,h:52,txt:"Abre o app"},
+   {k:'s',x:230,y:285,w:150,h:70,txt:"Início\nfotos da coleção"},
+   {k:'d',x:400,y:285,w:160,h:110,txt:"Sabe o\nque quer?"},
+   {k:'s',x:570,y:160,w:165,h:64,txt:"Busca"},
+   {k:'s',x:570,y:410,w:165,h:64,txt:"Categorias"},
+   {k:'s',x:760,y:285,w:160,h:70,txt:"Grade de\nprodutos"},
+   {k:'a',x:760,y:455,w:170,h:58,txt:"Troca a grade\n1 · 2 · 4 colunas",dash:1},
+   {k:'a',x:900,y:140,w:150,h:56,txt:"Filtros\ncor, preço",dash:1},
+   {k:'p',x:925,y:285,w:120,h:56,txt:"Abre o\nproduto"},
+   {k:'n',x:570,y:50,w:250,h:52,txt:"Nada encontrado?\naviso + sugestões"}],
+  setas:[[0,'r',1,'l',{}],[1,'r',2,'l',{}],[2,'t',3,'l',{rot:"Sim",via:[[400,160]]}],[2,'b',4,'l',{rot:"Não",via:[[400,410]]}],
+   [3,'b',5,'l',{via:[[570,285]]}],[4,'t',5,'l',{via:[[570,285]]}],[5,'r',8,'l',{}],[5,'b',6,'t',{dash:1}],
+   [5,'t',7,'l',{dash:1,via:[[760,140]]}],[3,'t',9,'b',{dash:1}]]},
+ {t:"Escolher e colocar na cesta", d:"Na página do produto ela vê as fotos, escolhe a cor e adiciona. Se estiver esgotado, o botão fica desligado.",
+  nos:[
+   {k:'s',x:110,y:285,w:165,h:74,txt:"Produto\nfotos grandes"},
+   {k:'a',x:295,y:285,w:150,h:58,txt:"Escolhe a cor"},
+   {k:'d',x:475,y:285,w:165,h:110,txt:"Tem\nestoque?"},
+   {k:'a',x:660,y:285,w:160,h:58,txt:"Toca\nADICIONAR"},
+   {k:'p',x:865,y:285,w:180,h:66,txt:"Cesta atualizada\n+1 no ícone"},
+   {k:'n',x:475,y:470,w:240,h:58,txt:"Esgotado\nbotão desligado"},
+   {k:'a',x:295,y:120,w:150,h:54,txt:"♡ Favoritar",dash:1},
+   {k:'a',x:660,y:120,w:190,h:58,txt:"Compartilhar\n(opcional)",dash:1}],
+  setas:[[0,'r',1,'l',{}],[1,'r',2,'l',{}],[2,'r',3,'l',{rot:"Sim"}],[2,'b',5,'t',{dash:1,rot:"Não"}],[3,'r',4,'l',{}],
+   [0,'t',6,'l',{dash:1,via:[[110,120]]}],[3,'t',7,'b',{dash:1}]]},
+ {t:"Finalizar a compra", d:"Pelo checkout da Nuvemshop ela paga com Pix, cartão ou boleto e o pedido cai no seu painel. Se preferir, a cesta também pode ir pronta para o seu WhatsApp.",
+  nos:[
+   {k:'s',x:100,y:285,w:150,h:70,txt:"Cesta\nitens + total"},
+   {k:'a',x:270,y:285,w:150,h:58,txt:"Toca\nCONTINUAR"},
+   {k:'d',x:455,y:285,w:180,h:118,txt:"Qual caminho?\n(você escolhe)"},
+   {k:'s',x:670,y:165,w:200,h:74,txt:"Checkout Nuvemshop\ndentro do app"},
+   {k:'a',x:880,y:165,w:170,h:66,txt:"Paga: Pix, cartão,\nboleto + frete"},
+   {k:'p',x:880,y:330,w:170,h:62,txt:"Pedido no seu\npainel Nuvemshop"},
+   {k:'s',x:670,y:430,w:205,h:74,txt:"WhatsApp da loja\nmensagem com a cesta",dash:1},
+   {k:'a',x:880,y:470,w:170,h:62,txt:"Vocês fecham a\nvenda na conversa",dash:1},
+   {k:'n',x:240,y:460,w:250,h:70,txt:"Dados do cartão ficam\ncom a Nuvemshop\n(o app não guarda)"}],
+  setas:[[0,'r',1,'l',{}],[1,'r',2,'l',{}],[2,'t',3,'l',{rot:"Checkout",via:[[455,165]]}],[3,'r',4,'l',{}],[4,'b',5,'t',{}],
+   [2,'b',6,'l',{dash:1,rot:"WhatsApp",via:[[455,430]]}],[6,'r',7,'l',{dash:1,via:[[784,430],[784,470]]}]]},
+ {t:"Atualizar a loja", d:"Vocês não mexem no app: basta cadastrar e editar na Nuvemshop como já fazem. Novidades, preços e estoque chegam ao app sozinhos.",
+  nos:[
+   {k:'p',x:85,y:285,w:130,h:58,txt:"Sua equipe"},
+   {k:'a',x:290,y:285,w:200,h:84,txt:"Cadastra produto,\nfotos e preço\nna Nuvemshop"},
+   {k:'a',x:525,y:285,w:190,h:66,txt:"App busca as\nnovidades"},
+   {k:'s',x:780,y:285,w:220,h:76,txt:"Aparece no app\nsem nova versão"},
+   {k:'n',x:780,y:465,w:240,h:60,txt:"Fase 2: notificação\n'Nova coleção chegou'"},
+   {k:'n',x:525,y:115,w:240,h:56,txt:"Estoque e preço\nmudam no app também"}],
+  setas:[[0,'r',1,'l',{}],[1,'r',2,'l',{}],[2,'r',3,'l',{}],[3,'b',4,'t',{dash:1}],[2,'t',5,'b',{dash:1}]]}
+];
+const NS = "http://www.w3.org/2000/svg";
+const C = {acc:"#8c2f4b", ink:"#1b1d24", mut:"#5d6170", soft:"#f6e9ee", line:"#cfccc5", ok:"#e5f1ec"};
+function el(tag, at, pai){ const e=document.createElementNS(NS,tag); for(const k in at) e.setAttribute(k,at[k]); pai.appendChild(e); return e; }
+function ancora(n,l){ return ({l:[n.x-n.w/2,n.y],r:[n.x+n.w/2,n.y],t:[n.x,n.y-n.h/2],b:[n.x,n.y+n.h/2]})[l]; }
+function desenha(f){
+  const svg = document.createElementNS(NS,"svg");
+  svg.setAttribute("viewBox","0 0 1000 570"); svg.setAttribute("role","img"); svg.setAttribute("aria-label","Fluxo: "+f.t);
+  const defs = el("defs",{},svg);
+  [["a",C.acc],["m",C.mut]].forEach(([id,cor])=>{ const m=el("marker",{id:"ar"+id+f.i,viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:7,markerHeight:7,orient:"auto-start-reverse"},defs); el("path",{d:"M0 0L10 5L0 10z",fill:cor},m); });
+  f.setas.forEach(([a,la,b,lb,o])=>{
+    const pts=[ancora(f.nos[a],la),...(o.via||[]),ancora(f.nos[b],lb)];
+    el("polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:o.dash?C.mut:C.acc,"stroke-width":o.dash?1.6:2.4,"stroke-dasharray":o.dash?"7 6":"","stroke-linejoin":"round","marker-end":`url(#ar${o.dash?"m":"a"}${f.i})`},svg);
+    if(o.rot){ const [sx,sy]=pts[0],[nx,ny]=pts[1]; const v=Math.abs(nx-sx)<Math.abs(ny-sy);
+      const t=el("text",{x:v?(sx+nx)/2+8:(sx+nx)/2,y:v?(sy+ny)/2+4:(sy+ny)/2-8,"text-anchor":v?"start":"middle","font-size":13,"font-weight":600,fill:o.dash?C.mut:C.acc,"font-family":"Inter, sans-serif"},svg); t.textContent=o.rot; }
+  });
+  f.nos.forEach(n=>{
+    const x=n.x-n.w/2,y=n.y-n.h/2, dash=n.dash?"6 5":"";
+    if(n.k==='d') el("polygon",{points:`${n.x},${y} ${n.x+n.w/2},${n.y} ${n.x},${y+n.h} ${x},${n.y}`,fill:"#fff",stroke:C.ink,"stroke-width":1.6},svg);
+    else if(n.k==='p') el("rect",{x,y,width:n.w,height:n.h,rx:n.h/2,fill:C.acc,stroke:C.acc},svg);
+    else if(n.k==='s') el("rect",{x,y,width:n.w,height:n.h,rx:18,fill:n.dash?"#fff":C.soft,stroke:n.dash?C.mut:C.acc,"stroke-width":1.6,"stroke-dasharray":dash},svg);
+    else if(n.k==='n') el("rect",{x,y,width:n.w,height:n.h,rx:12,fill:C.ok,stroke:"#9cc3b5","stroke-width":1.2,"stroke-dasharray":"5 4"},svg);
+    else el("rect",{x,y,width:n.w,height:n.h,rx:10,fill:"#fff",stroke:n.dash?C.mut:C.ink,"stroke-width":1.5,"stroke-dasharray":dash},svg);
+    const ls=n.txt.split("\n"), lh=17, y0=n.y-(ls.length-1)*lh/2+5;
+    ls.forEach((s,i)=>{ const t=el("text",{x:n.x,y:y0+i*lh,"text-anchor":"middle","font-family":"Inter, sans-serif","font-size":i?12.5:14,"font-weight":i?400:600,fill:n.k==='p'?"#fff":(i?C.mut:C.ink)},svg); t.textContent=s; });
+  });
+  return svg;
+}
+const box=document.getElementById("flows");
+F.forEach((f,i)=>{ f.i=i;
+  const d=document.createElement("div"); d.className="flow";
+  d.innerHTML=`<div class="head">${i?`<span class="n">${i}</span>`:""}<h3>${f.t}</h3></div><p>${f.d}</p><p class="swipe">Deslize o desenho para o lado →</p><div class="svgbox"></div>`;
+  d.querySelector(".svgbox").appendChild(desenha(f)); box.appendChild(d);
+});
+</script>
+</body>
+</html>
