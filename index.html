@@ -314,6 +314,10 @@ function respostas(){
 document.getElementById("enviar").addEventListener("click", async () => {
   const b = document.getElementById("enviar"), msg = document.getElementById("msg");
   if (!DESTINO) { msg.textContent = "Envio ainda não configurado: use Copiar e cole no WhatsApp."; return; }
+  const vazias = Q.filter(q=>q.n).filter(q => q.txt ? !document.getElementById("q"+q.n).value.trim()
+                   : !document.querySelector(`input[name=q${q.n}]:checked`)).length;
+  if (vazias && !confirm(vazias === 1 ? "1 pergunta ficou sem resposta. Enviar assim mesmo?"
+                                      : vazias + " perguntas ficaram sem resposta. Enviar assim mesmo?")) return;
   b.disabled = true; msg.textContent = "Enviando…";
   try {
     const r = await fetch("https://formsubmit.co/ajax/" + DESTINO, { method:"POST",
@@ -321,9 +325,11 @@ document.getElementById("enviar").addEventListener("click", async () => {
       body: JSON.stringify({ _subject:"Respostas · Projeto Vitrine", _template:"box", _captcha:"false",
         nome: document.getElementById("nome").value.trim() || "(sem nome)", respostas: respostas() }) });
     const j = await r.json().catch(()=>({}));
+    if (/activat/i.test(j.message || "")) { b.disabled = false; msg.textContent = "Quase lá: falta ativar o envio (e-mail do FormSubmit). Por enquanto, toque em Copiar e cole no WhatsApp."; return; }
     if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status);
     b.textContent = "Enviado ✓"; msg.textContent = "Recebi suas respostas, obrigado! Em breve mando a proposta final.";
   } catch (e) {
+    console.warn("envio:", e);
     b.disabled = false; msg.textContent = "Não consegui enviar agora. Toque em Copiar e cole no WhatsApp.";
   }
 });
