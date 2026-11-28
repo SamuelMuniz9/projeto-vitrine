@@ -10,8 +10,8 @@
 <style>
 /* Layout: documento em seções empilhadas; cada seção = 1 folha A4 em pé na impressão */
 :root{
-  --bg:#f6f5f2; --card:#ffffff; --ink:#1b1d24; --mut:#5d6170; --line:#e3e1dc;
-  --acc:#8c2f4b; --acc-soft:#f6e9ee; --ok:#2f6f5e; --ok-soft:#e5f1ec;
+  --bg:#f4f0ea; --card:#fffdfa; --ink:#141414; --mut:#5f5a54; --line:#e4ddd2;
+  --acc:#7a2a43; --acc-soft:#f3e7ea; --ok:#2f6f5e; --ok-soft:#e8f0eb;
   --display:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   color-scheme:light;
 }
@@ -111,13 +111,57 @@ td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-
 .steps .card{text-align:left}
 .steps .k{font-family:var(--display);font-size:30px;color:var(--acc);line-height:1}
 .foot{text-align:center;color:var(--mut);font-size:12.5px;margin-top:8px}
+/* ---- Refinamento editorial (marcas de moda: papel, muito respiro, tipografia grande) ---- */
+body{counter-reset:sec}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:12px max(16px,env(safe-area-inset-left,0px));
+  padding-top:calc(12px + env(safe-area-inset-top,0px));background:rgba(244,240,234,.86);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.top .brand{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.01em}
+.top .cta,.chip.solid{display:inline-flex;align-items:center;border-radius:999px;padding:8px 16px;font-weight:600;font-size:13.5px;text-decoration:none;background:var(--ink);color:#fff}
+.chip.solid{background:#fff;color:var(--ink);border-color:#fff}
+.wrap{max-width:900px}
+section.pg{border:0;border-radius:4px;padding:56px 56px;margin:0 0 14px;box-shadow:0 1px 0 var(--line)}
+section.pg:not(.cover){counter-increment:sec}
+section.pg:not(.cover)>.eyebrow:first-child:before{content:counter(sec,decimal-leading-zero) "  —  ";color:var(--mut);font-weight:500}
+.eyebrow{letter-spacing:.16em;font-size:11.5px}
+h2{font-size:40px;font-weight:500;line-height:1.08;letter-spacing:-.02em;margin-bottom:12px}
+.lead{font-size:16px;line-height:1.6}
+section.pg.cover{border-radius:4px;min-height:560px;padding:56px;background:
+  radial-gradient(120% 80% at 85% 0%,rgba(122,42,67,.55),transparent 60%),#121212}
+.cover h1{font-size:84px;font-weight:500;letter-spacing:-.035em;line-height:.95}
+.cover p{font-size:17px}
+.phone{right:64px;top:56px;width:170px;height:340px;border-radius:32px}
+.card,.flow,.pc{border-radius:6px;background:var(--card)}
+.ico{border-radius:50%;background:transparent}
+.pc.rec{box-shadow:none;border:1.5px solid var(--ink)}
+.badge{background:var(--ink);border-radius:2px}
+.price{font-weight:500}
+.how{background:transparent;border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:4px}
+.q{padding:18px 0;grid-template-columns:40px 1fr}
+.qn{border-radius:50%;border-width:1px;font-family:var(--display);font-size:14px;width:30px;height:30px}
+.qt{font-size:16px}
+.op{border-radius:999px;padding:8px 14px 8px 10px;font-size:14px;background:var(--card);min-height:40px}
+.op:has(input:checked){border-color:var(--ink);background:var(--ink);color:#fff}
+.op:has(input:checked) .l{color:#fff}
+.multi{font-size:12.5px;color:var(--mut);align-self:center}
+#perguntas label.q .qt{font-weight:600}
+details.extra{margin-top:24px;border:1px solid var(--line);border-radius:6px;padding:0 18px;background:var(--bg)}
+details.extra summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px;font-size:15px}
+details.extra summary::-webkit-details-marker{display:none}
+details.extra .mais{font-size:13px;font-weight:600;color:var(--acc)}
+details.extra[open] .mais{font-size:0}details.extra[open] .mais:after{content:"Fechar";font-size:13px}
+details.extra[open]{padding-bottom:10px}
+.send{border-radius:999px;padding:8px 8px 8px 8px;box-shadow:0 12px 30px -12px rgba(0,0,0,.45)}
+.send #msg{padding:0 10px}
+.steps .k{font-size:34px}
 @media (max-width:720px){
-  section.pg{padding:22px 18px;border-radius:16px}
-  .cover{min-height:420px}.cover h1{font-size:38px}
-  .phone{right:-30px;top:24px;opacity:.5}
+  section.pg{padding:32px 20px;border-radius:4px}
+  section.pg.cover{min-height:480px;padding:32px 22px}.cover h1{font-size:52px}
+  .send{border-radius:18px}
+  .phone{display:none}
   .grid3,.pk,.cond,.steps{grid-template-columns:1fr}
   .st{grid-template-columns:84px 22px 1fr;gap:8px}
-  h2{font-size:24px}
+  h2{font-size:30px}
   .swipe{display:block}
 }
 @media (prefers-reduced-motion:no-preference){.op{transition:background .15s,border-color .15s}}
@@ -129,7 +173,8 @@ td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-
   section.pg:last-of-type{break-after:auto}
   section.pg.cover{min-height:265mm;border-radius:18px;padding:16mm}
   section.pg.junto{break-after:auto;margin-bottom:10mm}
-  .send{display:none}
+  .send,.top{display:none}
+  details.extra{border:0;padding:0}
   .svgbox svg{min-width:0}
   textarea{min-height:34px;border:0;border-bottom:1px solid #bbb;border-radius:0}
   .q{padding:7px 0}
@@ -140,6 +185,7 @@ td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-
 </style>
 </head>
 <body>
+<header class="top"><span class="brand">Projeto Vitrine</span><a class="cta" href="#perguntas">Responder</a></header>
 <div class="wrap">
 
 <!-- CAPA -->
@@ -148,7 +194,7 @@ td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-
   <p class="eyebrow">Proposta · Novembro de 2026</p>
   <h1>Projeto Vitrine</h1>
   <p>O aplicativo da sua loja de bolsas para iPhone e Android, ligado à sua Nuvemshop: a coleção em fotos grandes, compra em poucos toques.</p>
-  <div class="meta"><span class="chip">📱 iOS + Android</span><span class="chip">🛍️ Integrado à Nuvemshop</span><span class="chip">⏱️ 6 a 8 semanas</span></div>
+  <div class="meta"><a class="chip solid" href="#perguntas">Responder 8 perguntas →</a><span class="chip">📱 iOS + Android</span><span class="chip">🛍️ Integrado à Nuvemshop</span><span class="chip">⏱️ 6 a 8 semanas</span></div>
 </section>
 
 <!-- RESUMO -->
@@ -173,17 +219,6 @@ td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-
   <p class="lead">Primeiro a visão geral, depois cada etapa em detalhe. Linha contínua é o caminho principal; tracejada é opcional ou depende da sua escolha nas perguntas.</p>
   <div class="legend"><span><b></b> caminho principal</span><span><b class="d"></b> opcional / a definir</span><span>◆ escolha da cliente</span></div>
   <div id="flows"></div>
-</section>
-
-<!-- PERGUNTAS -->
-<section class="pg" id="perguntas">
-  <p class="eyebrow">Perguntas</p>
-  <h2>Para fecharmos a primeira versão</h2>
-  <p class="lead">São perguntas rápidas. Com as respostas eu envio a proposta final com prazo exato.</p>
-  <div class="how"><b>Como responder:</b> marque aqui mesmo, escreva seu nome e toque em <b>Enviar respostas</b>. Pode pular o que não souber agora.</div>
-  <label class="q" style="display:block"><span class="qt">Seu nome</span><input id="nome" type="text" autocomplete="name" placeholder="Como posso te chamar" style="width:100%;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--ink)"></label>
-  <div id="qs"></div>
-  <div class="send"><button class="btn" id="enviar" type="button">Enviar respostas</button><button class="btn sec" id="copiar" type="button">Copiar</button><span id="msg" role="status">Toque em Enviar quando terminar.</span></div>
 </section>
 
 <!-- PACOTES -->
@@ -248,7 +283,18 @@ td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-
     <div class="card"><div class="k">3</div><h3>Contrato</h3><p>Assinatura e 50% de entrada.</p></div>
     <div class="card"><div class="k">4</div><h3>Início</h3><p>Acessos liberados e desenvolvimento começa.</p></div>
   </div>
-  <p class="foot">Projeto Vitrine · proposta válida por 30 dias</p>
+  </section>
+
+<!-- PERGUNTAS -->
+<section class="pg" id="perguntas">
+  <p class="eyebrow">Para começar</p>
+  <h2>8 perguntas rápidas</h2>
+  <p class="lead">Só o que muda escopo, prazo e valor. Leva uns 3 minutos. Com as respostas eu envio a proposta final com datas exatas.</p>
+  <div class="how"><b>Como responder:</b> marque aqui mesmo, escreva seu nome e toque em <b>Enviar respostas</b>. Pode pular o que não souber agora.</div>
+  <label class="q" style="display:block"><span class="qt">Seu nome</span><input id="nome" type="text" autocomplete="name" placeholder="Como posso te chamar" style="width:100%;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--ink)"></label>
+  <div id="qs"></div>
+  <p class="foot" style="margin-top:22px">Projeto Vitrine · proposta válida por 30 dias</p>
+  <div class="send"><button class="btn" id="enviar" type="button">Enviar respostas</button><button class="btn sec" id="copiar" type="button">Copiar</button><span id="msg" role="status">Toque em Enviar quando terminar.</span></div>
 </section>
 
 </div>
@@ -256,19 +302,19 @@ td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-
 /* ---------- Perguntas ---------- */
 const Q = [
  {tema:"O negócio"},
- {t:"O que vocês mais esperam do app?", ops:["Vender mais","Fidelizar clientes","Fortalecer a marca","Tudo isso"]},
+ {ess:1, t:"O que vocês mais esperam do app?", ops:["Vender mais","Fidelizar clientes","Fortalecer a marca","Tudo isso"]},
  {t:"Hoje, onde vocês mais vendem?", ops:["Site Nuvemshop","Instagram","WhatsApp","Loja física"], multi:1},
  {t:"Quantos pedidos por mês, mais ou menos?", ops:["Até 50","50 a 200","Mais de 200"]},
  {t:"Tem algum app de outra marca que vocês gostam? Qual?", txt:1},
  {tema:"Sua Nuvemshop"},
- {t:"Quem administra a conta da Nuvemshop e pode liberar o acesso de integração?", txt:1},
- {t:"Quantos produtos e categorias, mais ou menos? Usam variação de cor?", txt:1},
+ {ess:1, t:"Quem administra a conta da Nuvemshop e pode liberar o acesso de integração?", txt:1},
+ {ess:1, t:"Quantos produtos e categorias, mais ou menos? Usam variação de cor?", txt:1},
  {t:"As fotos estão em boa resolução para tela cheia?", ops:["Sim","Parte delas","Ainda não"]},
  {t:"Formas de pagamento que usam:", ops:["Pix","Cartão","Boleto"], multi:1},
  {t:"Usam cupons ou promoções que precisam aparecer no app?", ops:["Sim","Não"]},
  {tema:"O que o app faz"},
- {t:"Como a cliente finaliza a compra?", ops:["Checkout Nuvemshop","WhatsApp com a cesta","Os dois"]},
- {t:"O que precisa estar no lançamento?", ops:["Busca","Favoritos","Botão WhatsApp","Notificações","Login/conta"], multi:1},
+ {ess:1, t:"Como a cliente finaliza a compra?", ops:["Checkout Nuvemshop","WhatsApp com a cesta","Os dois"]},
+ {ess:1, t:"O que precisa estar no lançamento?", ops:["Busca","Favoritos","Botão WhatsApp","Notificações","Login/conta"], multi:1},
  {t:"Algo essencial que não apareceu nesta proposta?", txt:1},
  {tema:"Design e estilo"},
  {t:"Estilo preferido:", ops:["Minimalista (foto grande, pouco texto)","Moderno (cards, ícones com borda, cor)","Misto"]},
@@ -276,26 +322,33 @@ const Q = [
  {t:"Quem faz o design e quando entrega? Em qual ferramenta (ex.: Figma)?", txt:1},
  {t:"O design vai incluir ícone do app e tela de abertura?", ops:["Sim","Não","Não sei"]},
  {tema:"Lojas de aplicativo"},
- {t:"As contas Apple e Google ficarão em nome de:", ops:["Empresa (CNPJ)","Pessoa física","Já existem"]},
+ {ess:1, t:"As contas Apple e Google ficarão em nome de:", ops:["Empresa (CNPJ)","Pessoa física","Já existem"]},
  {t:"A empresa tem número D-U-N-S? (a Apple pede para conta de empresa; é gratuito)", ops:["Sim","Não","Não sei"]},
  {t:"Já existe política de privacidade publicada? (as duas lojas exigem)", ops:["Sim","Não"]},
  {tema:"Prazo e combinados"},
- {t:"Há uma data desejada para o lançamento (campanha, data especial)?", txt:1},
- {t:"Pacote de interesse:", ops:["MVP R$ 3.000","Enxuto R$ 2.500","Quero conversar"]},
+ {ess:1, t:"Há uma data desejada para o lançamento (campanha, data especial)?", txt:1},
+ {ess:1, t:"Pacote de interesse:", ops:["MVP R$ 3.000","Enxuto R$ 2.500","Quero conversar"]},
  {t:"Interesse na manutenção mensal (R$ 200/mês)?", ops:["Sim","Decidir depois"]},
  {t:"Posso mostrar o app no meu portfólio (imagens, sem dados da empresa)?", ops:["Sim","Não"]}
 ];
 const L = "ABCDEFG";
+// Essenciais (o que muda preço e prazo) primeiro; o resto fica num bloco opcional, como no onboarding de freelancers.
 let n = 0;
-document.getElementById("qs").innerHTML = Q.map(q => {
-  if (q.tema) return `<div class="tema">${q.tema}</div>`;
+const qHtml = q => {
   n++; q.n = n;
   const corpo = q.txt
     ? `<textarea id="q${n}" aria-label="Resposta ${n}" placeholder="Sua resposta"></textarea>`
     : `<div class="ops" role="group" aria-label="Pergunta ${n}">${q.ops.map((o,i)=>
-        `<label class="op"><input type="${q.multi?"checkbox":"radio"}" name="q${n}" value="${L[i]}"> <span class="l">${L[i]}</span> ${o}</label>`).join("")}${q.multi?`<span style="font-size:12.5px;color:var(--mut);align-self:center">pode marcar mais de uma</span>`:""}</div>`;
+        `<label class="op"><input type="${q.multi?"checkbox":"radio"}" name="q${n}" value="${L[i]}"> <span class="l">${L[i]}</span> ${o}</label>`).join("")}${q.multi?`<span class="multi">pode marcar mais de uma</span>`:""}</div>`;
   return `<div class="q"><div class="qn">${n}</div><div class="qt">${q.t}</div>${corpo}</div>`;
-}).join("");
+};
+const ess = Q.filter(q => q.ess).map(qHtml).join("");
+let extra = "", tema = "", nExtra = 0;
+Q.forEach(q => { if (q.tema) { tema = q.tema; return; } if (q.ess) return;
+  if (tema) { extra += `<div class="tema">${tema}</div>`; tema = ""; } extra += qHtml(q); nExtra++; });
+document.getElementById("qs").innerHTML = ess +
+  `<details class="extra"><summary><span><b>Quer adiantar?</b> ${nExtra} perguntas opcionais</span><span class="mais">Abrir</span></summary>
+   <p class="lead" style="margin:10px 0 0">Se preferir, respondemos juntos depois da assinatura.</p>${extra}</details>`;
 
 // 📨 Envio das respostas por e-mail (FormSubmit). DESTINO: o e-mail ou o código que o FormSubmit dá após a 1ª confirmação.
 const DESTINO = "msamuelmuniz@gmail.com";
@@ -303,21 +356,22 @@ function respostas(){
   const linhas = ["Respostas · Projeto Vitrine"];
   const nome = document.getElementById("nome").value.trim();
   if (nome) linhas.push("Nome: " + nome);
-  Q.filter(q=>q.n).forEach(q => {
+  Q.filter(q=>q.n).sort((a,b)=>a.n-b.n).forEach(q => {
     let r;
     if (q.txt) r = document.getElementById("q"+q.n).value.trim();
     else r = [...document.querySelectorAll(`input[name=q${q.n}]:checked`)].map(i=>`${i.value} (${q.ops[L.indexOf(i.value)]})`).join(", ");
-    linhas.push(`${q.n}. ${r || "—"}`);
+    if (!r && !q.ess) return;
+    linhas.push(`${q.n}. ${q.t}\n   → ${r || "—"}`);
   });
   return linhas.join("\n");
 }
 document.getElementById("enviar").addEventListener("click", async () => {
   const b = document.getElementById("enviar"), msg = document.getElementById("msg");
   if (!DESTINO) { msg.textContent = "Envio ainda não configurado: use Copiar e cole no WhatsApp."; return; }
-  const vazias = Q.filter(q=>q.n).filter(q => q.txt ? !document.getElementById("q"+q.n).value.trim()
+  const vazias = Q.filter(q=>q.ess).filter(q => q.txt ? !document.getElementById("q"+q.n).value.trim()
                    : !document.querySelector(`input[name=q${q.n}]:checked`)).length;
-  if (vazias && !confirm(vazias === 1 ? "1 pergunta ficou sem resposta. Enviar assim mesmo?"
-                                      : vazias + " perguntas ficaram sem resposta. Enviar assim mesmo?")) return;
+  if (vazias && !confirm(vazias === 1 ? "1 das 8 perguntas principais ficou sem resposta. Enviar assim mesmo?"
+                                      : vazias + " das 8 perguntas principais ficaram sem resposta. Enviar assim mesmo?")) return;
   b.disabled = true; msg.textContent = "Enviando…";
   try {
     const r = await fetch("https://formsubmit.co/ajax/" + DESTINO, { method:"POST",
