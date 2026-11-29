@@ -4,99 +4,140 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Projeto Vitrine · App da loja</title>
-<meta name="description" content="Proposta do aplicativo iOS e Android da loja: como funciona, perguntas, pacotes e próximos passos.">
+<meta name="description" content="Proposta do aplicativo da loja para iPhone e Android: R$ 3.000, pronto em 6 a 8 semanas, ligado à Nuvemshop.">
+<meta property="og:title" content="Projeto Vitrine · o app da sua loja">
+<meta property="og:description" content="App para iPhone e Android ligado à sua Nuvemshop. R$ 3.000 (ou R$ 2.500), 50% só com o app no ar. Pronto em 6 a 8 semanas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Layout: documento em seções empilhadas; cada seção = 1 folha A4 em pé na impressão */
 :root{
   --bg:#f4f0ea; --card:#fffdfa; --ink:#141414; --mut:#5f5a54; --line:#e4ddd2;
-  --acc:#7a2a43; --acc-soft:#f3e7ea; --ok:#2f6f5e; --ok-soft:#e8f0eb;
+  --acc:#7a2a43; --acc-soft:#f3e7ea; --ok:#2f6f5e; --ok-soft:#e8f0eb; --wa:#1f7a4d;
   --display:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);counter-reset:sec;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   -webkit-print-color-adjust:exact;print-color-adjust:exact}
-.wrap{max-width:860px;margin:0 auto;padding-block:24px 48px}
+.wrap{max-width:900px;margin:0 auto;padding-block:16px 48px}
 h1,h2,h3{text-wrap:balance}
-h2{font-family:var(--display);font-weight:600;font-size:28px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-family:var(--display);font-size:40px;font-weight:500;line-height:1.08;letter-spacing:-.02em;margin:0 0 12px}
 h3{font-size:16px;margin:0 0 4px}
-.eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:0 0 6px}
-.lead{color:var(--mut);margin:0 0 18px;max-width:62ch}
-section.pg{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;margin:0 0 20px}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 18px;max-width:62ch;font-size:16px;line-height:1.6}
+section.pg{background:var(--card);border-radius:4px;padding:56px;margin:0 0 14px;box-shadow:0 1px 0 var(--line)}
+section.pg:not(.cover){counter-increment:sec}
+section.pg:not(.cover)>.eyebrow:first-child:before{content:counter(sec,decimal-leading-zero) "  —  ";color:var(--mut);font-weight:500}
+/* barra do topo */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px));
+  padding-top:calc(10px + env(safe-area-inset-top,0px));background:rgba(244,240,234,.9);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.top .brand{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.01em}
+.top .cta{display:inline-flex;align-items:center;border-radius:999px;padding:9px 18px;font-weight:600;font-size:14px;text-decoration:none;background:var(--ink);color:#fff}
 /* capa */
-section.pg.cover{background:var(--ink);color:#fff;border:0;position:relative;overflow:hidden;min-height:460px;display:flex;flex-direction:column;justify-content:flex-end}
+section.pg.cover{color:#fff;position:relative;overflow:hidden;padding:48px 56px;display:flex;flex-direction:column;justify-content:flex-end;min-height:520px;
+  background:radial-gradient(120% 80% at 85% 0%,rgba(122,42,67,.55),transparent 60%),#121212}
 .cover .eyebrow{color:#e8b7c6}
-.cover h1{font-family:var(--display);font-weight:600;font-size:54px;line-height:1.02;margin:0 0 12px;letter-spacing:-.02em}
-.cover p{color:#c9cbd3;max-width:52ch;margin:0}
-.cover .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 12px;font-size:13px}
-.phone{position:absolute;right:40px;top:40px;width:150px;height:300px;border-radius:28px;border:2px solid rgba(255,255,255,.35);padding:14px 12px;display:flex;flex-direction:column;gap:8px}
-.phone i{display:block;border-radius:10px;background:rgba(255,255,255,.1)}
-.phone .h{height:118px;background:linear-gradient(160deg,#8c2f4b,#3b1a26)}
-.phone .r{display:flex;gap:8px}.phone .r i{flex:1;height:64px}
-.phone .b{height:26px;border-radius:999px;background:#fff}
+.cover h1{font-family:var(--display);font-weight:500;font-size:76px;line-height:.95;margin:0 0 12px;letter-spacing:-.035em}
+.cover p{color:#d6d3d8;max-width:52ch;margin:0;font-size:17px}
+.preco{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:20px 0 4px;padding:14px 16px;border:1px solid rgba(255,255,255,.22);border-radius:10px;background:rgba(255,255,255,.06)}
+.preco .v{font-family:var(--display);font-size:34px;font-weight:500;letter-spacing:-.02em;line-height:1}
+.preco .s{font-size:14px;color:#d6d3d8}
+.preco .s b{color:#fff}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.b1,.b2,.bw{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;padding:12px 20px;font:600 15px var(--sans);text-decoration:none;cursor:pointer;border:0}
+.b1{background:#fff;color:var(--ink)}
+.b2{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+.bw{background:var(--wa);color:#fff}
+.b1.dark{background:var(--ink);color:#fff}
+.b2.dark{color:var(--ink);border-color:var(--ink)}
+.b1:focus-visible,.b2:focus-visible,.bw:focus-visible{outline:2px solid #e8b7c6;outline-offset:2px}
+.mini{font-size:12.5px;color:#bdb8bf;margin-top:10px}
+.phone{position:absolute;right:56px;top:48px;width:160px;height:330px;border-radius:30px;border:2px solid rgba(255,255,255,.35);overflow:hidden;background:#fff}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
 /* cards */
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card);min-width:0}
-.ico{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--acc);color:var(--acc);display:grid;place-items:center;margin-bottom:10px;background:var(--acc-soft)}
+.card{border:1px solid var(--line);border-radius:6px;padding:18px;background:var(--card);min-width:0}
+.ico{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--acc);color:var(--acc);display:grid;place-items:center;margin-bottom:10px}
 .ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .card p{margin:0;color:var(--mut);font-size:14px}
-/* fluxos */
-.flow{margin:18px 0 0;border:1px solid var(--line);border-radius:16px;padding:16px;break-inside:avoid}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.shots figure{margin:0;min-width:0}
+.shots img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:14px;border:1px solid var(--line);background:#fff}
+.shots figcaption{font-size:12.5px;color:var(--mut);text-align:center;margin-top:6px}
+.cap{font-size:13px;color:var(--mut);margin:8px 0 0}
+/* pacotes */
+.pk{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin-top:22px}
+.pc{border:1px solid var(--line);border-radius:6px;padding:22px 20px 20px;position:relative;min-width:0;display:flex;flex-direction:column}
+.pc.rec{border:1.5px solid var(--ink)}
+.badge{position:absolute;top:-12px;left:18px;background:var(--ink);color:#fff;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:2px;padding:3px 10px}
+.price{font-family:var(--display);font-size:38px;font-weight:500;letter-spacing:-.02em;margin:2px 0 4px}
+.price small{font-family:var(--sans);font-size:13px;color:var(--mut);font-weight:400}
+.parc{font-size:13.5px;color:var(--mut);margin:0 0 12px}
+ul.ck{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px;font-size:14px}
+ul.ck li{display:grid;grid-template-columns:20px 1fr;gap:6px}
+ul.ck li:before{content:"";width:16px;height:16px;margin-top:3px;border-radius:50%;background:var(--ok-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-5' fill='none' stroke='%232f6f5e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+ul.ck li.x:before{background:#f1ece6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 8h6' fill='none' stroke='%235f5a54' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+ul.ck li.x{color:var(--mut)}
+.pc .b1{margin-top:auto;width:100%}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+tr.tot td{border-bottom:0;border-top:2px solid var(--ink);font-weight:600;font-size:15px}
+td small{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
+.tbl{overflow-x:auto;margin-top:6px}
+.box{border:1px solid var(--line);border-radius:6px;padding:18px 18px 8px;margin-top:22px}
+.seg{border-left:3px solid var(--ok);background:var(--ok-soft)}
+.seg ul{margin:6px 0 10px;padding-left:20px;display:grid;gap:6px;font-size:14.5px}
+.validade{display:inline-block;margin-top:18px;font-size:13.5px;font-weight:600;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:5px 12px}
+/* aprovação */
+#aprovacao{scroll-margin-top:70px;background:var(--ink);color:#fff;border-radius:8px;padding:24px 20px;margin-top:26px}
+#aprovacao h3{font-family:var(--display);font-weight:500;font-size:28px;margin:0 0 6px}
+#aprovacao p{color:#d6d3d8;margin:0 0 14px;font-size:14.5px}
+.esc{display:grid;gap:10px;margin:0 0 14px}
+.esc label{display:flex;align-items:center;gap:10px;border:1px solid #4a4a4a;border-radius:10px;padding:12px 14px;cursor:pointer;min-height:52px}
+.esc label:has(input:checked){border-color:#fff;background:rgba(255,255,255,.1)}
+.esc input{accent-color:#fff;width:18px;height:18px;margin:0}
+.esc b{font-weight:600}
+.esc span{color:#d6d3d8;font-size:13.5px;margin-left:auto;white-space:nowrap}
+#aprovacao input[type=text]{width:100%;padding:12px;border:1px solid #4a4a4a;border-radius:10px;font:inherit;background:#1e1e1e;color:#fff;margin:0 0 12px}
+#aprovar{width:100%;font-size:16px;min-height:54px}
+#aprovar:disabled{opacity:.7;cursor:wait}
+#amsg{display:block;font-size:14px;color:#e8e4ea;margin-top:12px;min-height:1em}
+#amsg a{color:#9fe0bd}
+.ou{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ou .b2{font-size:14px;padding:10px 12px}
+/* dúvidas */
+.faq{display:grid;gap:0}
+.faq div{padding:14px 0;border-bottom:1px solid var(--line)}
+.faq div:last-child{border-bottom:0}
+.faq b{display:block;font-size:15.5px;margin-bottom:2px}
+.faq p{margin:0;color:var(--mut);font-size:14.5px}
+/* como funciona */
+.passos{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:p}
+.passos li{counter-increment:p;border:1px solid var(--line);border-radius:6px;padding:14px;min-width:0}
+.passos li:before{content:counter(p);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:600;font-size:13px;margin-bottom:8px}
+.passos b{display:block}
+.passos span{color:var(--mut);font-size:14px}
+details.extra{margin-top:22px;border:1px solid var(--line);border-radius:6px;padding:0 18px;background:var(--bg)}
+details.extra summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px;font-size:15px}
+details.extra summary::-webkit-details-marker{display:none}
+details.extra .mais{font-size:13px;font-weight:600;color:var(--acc);white-space:nowrap}
+details.extra[open] .mais{font-size:0}details.extra[open] .mais:after{content:"Fechar";font-size:13px}
+details.extra[open]{padding-bottom:10px}
+.flow{margin:18px 0 0;border:1px solid var(--line);border-radius:6px;padding:16px;break-inside:avoid;background:var(--card)}
 .flow .head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
 .flow .n{font-size:12px;font-weight:600;color:#fff;background:var(--acc);border-radius:999px;padding:2px 9px}
 .flow p{margin:0 0 6px;color:var(--mut);font-size:14px}
-.svgbox{overflow-x:auto}
-.svgbox svg{display:block;width:100%;min-width:640px;height:auto}
-.swipe{display:none;font-size:12.5px;color:var(--acc);font-weight:600;margin:4px 0 0}
+.svgbox svg{display:block;width:100%;height:auto}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:10px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend b{display:inline-block;width:26px;border-top:2.5px solid var(--acc)}
 .legend b.d{border-top:2px dashed var(--mut)}
-/* questionário */
-.how{background:var(--ok-soft);border-radius:14px;padding:14px 16px;font-size:14px;margin:0 0 14px}
-.how b{color:var(--ok)}
-.tema{margin:22px 0 6px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:10px}
-.tema:after{content:"";flex:1;border-top:1px solid var(--line)}
-.q{display:grid;grid-template-columns:34px 1fr;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line);break-inside:avoid}
-.q:last-child{border-bottom:0}
-.qn{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:12.5px;font-weight:600}
-.qt{font-weight:500}
-.ops{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.op{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-size:13.5px;cursor:pointer;background:#fff}
-.op input{accent-color:var(--acc);margin:0}
-.op .l{font-weight:600;color:var(--acc)}
-.op:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
-textarea{grid-column:2;width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;resize:vertical;background:#fff;color:var(--ink);margin-top:4px}
-textarea:focus,.op:focus-within{outline:2px solid var(--acc);outline-offset:1px}
-.send{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:16px;padding:12px 14px;margin-top:18px}
-.btn{border:0;border-radius:999px;padding:10px 18px;font:600 14px var(--sans);cursor:pointer;background:#fff;color:var(--ink)}
-.btn.sec{background:transparent;color:#fff;border:1px solid #6b6f7d}
-.btn:disabled{opacity:.6;cursor:wait}
-.btn:focus-visible{outline:2px solid #e8b7c6;outline-offset:2px}
-#msg{font-size:13px;color:#c9cbd3}
-/* pacotes */
-.pk{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
-.pc{border:1px solid var(--line);border-radius:18px;padding:20px;position:relative;min-width:0}
-.pc.rec{border:2px solid var(--acc);box-shadow:0 10px 30px -18px rgba(140,47,75,.55)}
-.badge{position:absolute;top:-12px;left:18px;background:var(--acc);color:#fff;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px}
-.price{font-family:var(--display);font-size:38px;font-weight:600;letter-spacing:-.02em;margin:2px 0 10px}
-.price small{font-family:var(--sans);font-size:13px;color:var(--mut);font-weight:400}
-ul.ck{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14px}
-ul.ck li{display:grid;grid-template-columns:20px 1fr;gap:6px}
-ul.ck li:before{content:"";width:16px;height:16px;margin-top:3px;border-radius:50%;background:var(--ok-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-5' fill='none' stroke='%232f6f5e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
-.no{font-size:13px;color:var(--mut);margin-top:10px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
-th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
-td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
-.tbl{overflow-x:auto;margin-top:6px}
-.cond{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-.cond .card h3{font-size:14px}
 /* prazo */
 .tl{display:grid;gap:0;margin-top:8px}
 .st{display:grid;grid-template-columns:110px 26px 1fr;gap:12px;align-items:start}
@@ -108,74 +149,63 @@ td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-
 .st .t{padding-bottom:16px}
 .st .t p{margin:0;color:var(--mut);font-size:14px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
-.steps .card{text-align:left}
-.steps .k{font-family:var(--display);font-size:30px;color:var(--acc);line-height:1}
-.foot{text-align:center;color:var(--mut);font-size:12.5px;margin-top:8px}
-/* ---- Refinamento editorial (marcas de moda: papel, muito respiro, tipografia grande) ---- */
-body{counter-reset:sec}
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:12px max(16px,env(safe-area-inset-left,0px));
-  padding-top:calc(12px + env(safe-area-inset-top,0px));background:rgba(244,240,234,.86);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
-.top .brand{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.01em}
-.top .cta,.chip.solid{display:inline-flex;align-items:center;border-radius:999px;padding:8px 16px;font-weight:600;font-size:13.5px;text-decoration:none;background:var(--ink);color:#fff}
-.chip.solid{background:#fff;color:var(--ink);border-color:#fff}
-.wrap{max-width:900px}
-section.pg{border:0;border-radius:4px;padding:56px 56px;margin:0 0 14px;box-shadow:0 1px 0 var(--line)}
-section.pg:not(.cover){counter-increment:sec}
-section.pg:not(.cover)>.eyebrow:first-child:before{content:counter(sec,decimal-leading-zero) "  —  ";color:var(--mut);font-weight:500}
-.eyebrow{letter-spacing:.16em;font-size:11.5px}
-h2{font-size:40px;font-weight:500;line-height:1.08;letter-spacing:-.02em;margin-bottom:12px}
-.lead{font-size:16px;line-height:1.6}
-section.pg.cover{border-radius:4px;min-height:560px;padding:56px;background:
-  radial-gradient(120% 80% at 85% 0%,rgba(122,42,67,.55),transparent 60%),#121212}
-.cover h1{font-size:84px;font-weight:500;letter-spacing:-.035em;line-height:.95}
-.cover p{font-size:17px}
-.phone{right:64px;top:56px;width:170px;height:340px;border-radius:32px}
-.card,.flow,.pc{border-radius:6px;background:var(--card)}
-.ico{border-radius:50%;background:transparent}
-.pc.rec{box-shadow:none;border:1.5px solid var(--ink)}
-.badge{background:var(--ink);border-radius:2px}
-.price{font-weight:500}
-.how{background:transparent;border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:4px}
-.q{padding:18px 0;grid-template-columns:40px 1fr}
-.qn{border-radius:50%;border-width:1px;font-family:var(--display);font-size:14px;width:30px;height:30px}
-.qt{font-size:16px}
-.op{border-radius:999px;padding:8px 14px 8px 10px;font-size:14px;background:var(--card);min-height:40px}
+.steps .k{font-family:var(--display);font-size:34px;color:var(--acc);line-height:1}
+/* questionário */
+.how{border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:4px;padding:14px 16px;font-size:14px;margin:0 0 14px}
+.how b{color:var(--ok)}
+.tema{margin:22px 0 6px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:10px}
+.tema:after{content:"";flex:1;border-top:1px solid var(--line)}
+.q{display:grid;grid-template-columns:40px 1fr;gap:4px 10px;padding:18px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.qn{width:30px;height:30px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-size:14px;font-weight:600}
+.qt{font-weight:600;font-size:16px}
+.ops{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.op{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 10px;font-size:14px;cursor:pointer;background:var(--card);min-height:40px}
+.op input{accent-color:var(--acc);margin:0}
+.op .l{font-weight:600;color:var(--acc)}
 .op:has(input:checked){border-color:var(--ink);background:var(--ink);color:#fff}
 .op:has(input:checked) .l{color:#fff}
 .multi{font-size:12.5px;color:var(--mut);align-self:center}
-#perguntas label.q .qt{font-weight:600}
-details.extra{margin-top:24px;border:1px solid var(--line);border-radius:6px;padding:0 18px;background:var(--bg)}
-details.extra summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px;font-size:15px}
-details.extra summary::-webkit-details-marker{display:none}
-details.extra .mais{font-size:13px;font-weight:600;color:var(--acc)}
-details.extra[open] .mais{font-size:0}details.extra[open] .mais:after{content:"Fechar";font-size:13px}
-details.extra[open]{padding-bottom:10px}
-.send{border-radius:999px;padding:8px 8px 8px 8px;box-shadow:0 12px 30px -12px rgba(0,0,0,.45)}
-.send #msg{padding:0 10px}
-.steps .k{font-size:34px}
+textarea{grid-column:2;width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;resize:vertical;background:#fff;color:var(--ink);margin-top:4px}
+textarea:focus,.op:focus-within{outline:2px solid var(--acc);outline-offset:1px}
+.send{position:relative;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:999px;padding:8px;margin-top:18px;box-shadow:0 12px 30px -12px rgba(0,0,0,.45)}
+.btn{border:0;border-radius:999px;padding:10px 18px;font:600 14px var(--sans);cursor:pointer;background:#fff;color:var(--ink)}
+.btn.sec{background:transparent;color:#fff;border:1px solid #6b6f7d}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn:focus-visible{outline:2px solid #e8b7c6;outline-offset:2px}
+#msg{font-size:13px;color:#c9cbd3;padding:0 10px}
+.foot{text-align:center;color:var(--mut);font-size:12.5px;margin-top:8px}
+.so-print{display:none}
 @media (max-width:720px){
-  section.pg{padding:32px 20px;border-radius:4px}
-  section.pg.cover{min-height:480px;padding:32px 22px}.cover h1{font-size:52px}
-  .send{border-radius:18px}
+  section.pg{padding:32px 20px}
+  section.pg.cover{min-height:0;padding:28px 20px 24px}
+  .cover h1{font-size:46px}
+  .cover p{font-size:16px}
+  .preco .v{font-size:30px}
+  .acts .b1,.acts .bw{flex:1 1 100%}
   .phone{display:none}
-  .grid3,.pk,.cond,.steps{grid-template-columns:1fr}
+  .grid3,.pk,.steps,.passos{grid-template-columns:1fr}
+  .shots{gap:8px}
   .st{grid-template-columns:84px 22px 1fr;gap:8px}
   h2{font-size:30px}
-  .swipe{display:block}
+  .send{border-radius:18px}
+  .ou{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:no-preference){.op{transition:background .15s,border-color .15s}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @page{size:A4 portrait;margin:12mm}
 @media print{
   body{background:#fff;padding:0;font-size:12.5px}
   .wrap{max-width:none;padding:0}
-  section.pg{border:0;border-radius:0;padding:0;margin:0;break-after:page}
+  section.pg{border:0;border-radius:0;padding:0;margin:0;break-after:page;box-shadow:none}
   section.pg:last-of-type{break-after:auto}
   section.pg.cover{min-height:265mm;border-radius:18px;padding:16mm}
   section.pg.junto{break-after:auto;margin-bottom:10mm}
-  .send,.top{display:none}
-  details.extra{border:0;padding:0}
-  .svgbox svg{min-width:0}
+  .send,.top,.acts,.ou,#aprovar,.pc .b1,#aprovacao input,.mini,.esc input{display:none!important}
+  .so-print{display:block}
+  #aprovacao{border-radius:12px}
+  details.extra{border:0;padding:0;background:none}
+  details.extra summary{display:none}
+  .shots img{max-height:70mm;width:auto;margin:0 auto}
   textarea{min-height:34px;border:0;border-bottom:1px solid #bbb;border-radius:0}
   .q{padding:7px 0}
   .op{padding:3px 10px 3px 5px;font-size:12px}
@@ -185,30 +215,144 @@ details.extra[open]{padding-bottom:10px}
 </style>
 </head>
 <body>
-<header class="top"><span class="brand">Projeto Vitrine</span><a class="cta" href="#perguntas">Responder</a></header>
+<header class="top"><span class="brand">Projeto Vitrine</span><a class="cta" href="#aprovacao">Aprovar</a></header>
 <div class="wrap">
 
-<!-- CAPA -->
+<!-- CAPA: o que é + quanto custa + o que fazer, tudo na 1ª tela -->
 <section class="pg cover">
-  <div class="phone" aria-hidden="true"><i class="h"></i><div class="r"><i></i><i></i></div><div class="r"><i></i><i></i></div><i class="b"></i></div>
-  <p class="eyebrow">Proposta · Novembro de 2026</p>
-  <h1>Projeto Vitrine</h1>
-  <p>O aplicativo da sua loja de bolsas para iPhone e Android, ligado à sua Nuvemshop: a coleção em fotos grandes, compra em poucos toques.</p>
-  <div class="meta"><a class="chip solid" href="#perguntas">Responder 8 perguntas →</a><span class="chip">📱 iOS + Android</span><span class="chip">🛍️ Integrado à Nuvemshop</span><span class="chip">⏱️ 6 a 8 semanas</span></div>
+  <div class="phone" aria-hidden="true"><img src="img/home.png" alt=""></div>
+  <p class="eyebrow">Proposta para a sua loja · válida até 28/12/2026</p>
+  <h1>O app da sua loja de bolsas</h1>
+  <p>Para iPhone e Android, ligado à sua Nuvemshop: a coleção em fotos grandes e a compra em poucos toques.</p>
+  <div class="preco"><span class="v">R$ 3.000</span><span class="s">valor único · <b>pronto em 6 a 8 semanas</b> (no ar até o começo de fevereiro de 2027)<br>50% para começar e 50% só com o app publicado<br>+ ≈ R$ 700 de taxas da Apple e do Google no 1º ano, pagas direto a elas</span></div>
+  <div class="acts">
+    <a class="b1" href="#pacotes">Ver o que inclui e aprovar →</a>
+    <a class="bw" data-whats href="https://wa.me/?text=Oi%2C%20vi%20a%20proposta%20do%20app%20e%20queria%20conversar%2015%20minutos.">💬 Conversar 15 min no WhatsApp</a>
+  </div>
+  <p class="mini">Também há uma opção mais simples por R$ 2.500. Aprovar aqui não cobra nada: é o sinal verde para eu mandar o contrato.</p>
 </section>
 
 <!-- RESUMO -->
 <section class="pg junto">
   <p class="eyebrow">Em resumo</p>
-  <h2>Um app, duas lojas, nenhum retrabalho</h2>
-  <p class="lead">O app usa a sua Nuvemshop como base. Vocês continuam cadastrando produtos, fotos e preços como hoje, e tudo aparece no app sozinho.</p>
+  <h2>Um app, duas lojas, nenhum trabalho a mais</h2>
+  <p class="lead">Vocês continuam cadastrando produtos, fotos e preços na Nuvemshop como hoje, e tudo aparece no app sozinho.</p>
   <div class="grid3">
     <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></div>
-      <h3>O que é</h3><p>App próprio da marca na App Store e no Google Play, com vitrine, categorias, busca, favoritos e cesta.</p></div>
+      <h3>O que é</h3><p>Um app com o nome da sua marca na App Store (iPhone) e no Google Play (Android), com vitrine, categorias, busca, favoritos e cesta.</p></div>
     <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12.5h-13z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div>
-      <h3>Como vende</h3><p>O pagamento usa o checkout seguro da Nuvemshop (Pix, cartão, boleto e frete). O pedido cai no painel que vocês já usam.</p></div>
+      <h3>Como vende</h3><p>O pagamento é o mesmo da sua loja Nuvemshop (Pix, cartão, boleto e frete). O pedido cai no painel que vocês já usam.</p></div>
     <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c2.4.2 4.2 1.8 4.9 4.7"/></svg></div>
-      <h3>Quem faz o quê</h3><p><b>Loja:</b> produtos e contas das lojas. <b>Designer:</b> telas e ícones. <b>Desenvolvedor:</b> app, integração, publicação e suporte.</p></div>
+      <h3>Quem faz</h3><p><b>Samuel Muniz</b>, desenvolvedor formado em Análise e Desenvolvimento de Sistemas: faz o app, liga à Nuvemshop, publica nas lojas e dá o suporte. O visual (telas e ícones) vem do designer.</p></div>
+  </div>
+  <div class="shots">
+    <figure><img src="img/home.png" alt="Prévia: tela de início com foto grande da coleção" loading="lazy"><figcaption>Início</figcaption></figure>
+    <figure><img src="img/lista.png" alt="Prévia: grade de produtos" loading="lazy"><figcaption>Grade de bolsas</figcaption></figure>
+    <figure><img src="img/produto.png" alt="Prévia: página do produto" loading="lazy"><figcaption>Produto</figcaption></figure>
+  </div>
+  <p class="cap">Prévia do estilo que eu montei para esta proposta. As telas finais seguem o design escolhido.</p>
+  <div class="acts"><a class="b2 dark" href="molde/" target="_blank" rel="noopener">▶ Tocar na prévia como se fosse o app</a></div>
+</section>
+
+<!-- INVESTIMENTO + APROVAÇÃO -->
+<section class="pg" id="pacotes">
+  <p class="eyebrow">Investimento</p>
+  <h2>Escolha o pacote e aprove</h2>
+  <p class="lead">Valor fechado, sem surpresa. Nos dois eu coloco o app na App Store e no Google Play, com 30 dias de suporte depois do lançamento.</p>
+  <div class="pk">
+    <div class="pc rec"><span class="badge">Recomendado</span>
+      <h3>Completo</h3><div class="price">R$ 3.000 <small>valor único</small></div>
+      <p class="parc">R$ 1.500 para começar + R$ 1.500 com o app no ar</p>
+      <ul class="ck">
+        <li>Início com fotos grandes da coleção</li>
+        <li>Categorias e vitrine em 1, 2 ou 4 bolsas por linha</li>
+        <li>Página do produto com fotos, cor, preço e estoque</li>
+        <li>Busca e favoritos</li>
+        <li>Cesta e pagamento da Nuvemshop (Pix, cartão, boleto)</li>
+        <li>Botão para falar com a loja no WhatsApp</li>
+        <li>Eu coloco o app na App Store e no Google Play</li>
+        <li>2 vezes para pedir mudanças depois de ver o app</li>
+      </ul>
+      <button class="b1 dark" type="button" data-aprovar="Completo · R$ 3.000">Escolher o Completo</button></div>
+    <div class="pc">
+      <h3>Enxuto</h3><div class="price">R$ 2.500 <small>valor único</small></div>
+      <p class="parc">R$ 1.250 para começar + R$ 1.250 com o app no ar</p>
+      <ul class="ck">
+        <li>Início, categorias, vitrine e produto</li>
+        <li>Cesta e pagamento da Nuvemshop</li>
+        <li>Eu coloco o app na App Store e no Google Play</li>
+        <li>1 vez para pedir mudanças</li>
+        <li class="x">Sem busca, favoritos e botão do WhatsApp (dá para incluir depois)</li>
+      </ul>
+      <button class="b2 dark" type="button" data-aprovar="Enxuto · R$ 2.500">Escolher o Enxuto</button></div>
+  </div>
+
+  <div class="box">
+    <h3>Quanto fica no 1º ano, tudo somado</h3>
+    <div class="tbl"><table>
+      <tr><td>App (pacote Completo)</td><td class="v">R$ 3.000</td></tr>
+      <tr><td>Taxa da Apple para o app aparecer na App Store<small>US$ 99 por ano, obrigatória para qualquer app. Eu crio a conta junto com você</small></td><td class="v">≈ R$ 550</td></tr>
+      <tr><td>Taxa do Google para o app aparecer no Google Play<small>US$ 25 uma vez só</small></td><td class="v">≈ R$ 140</td></tr>
+      <tr class="tot"><td>Total no 1º ano</td><td class="v">≈ R$ 3.700</td></tr>
+      <tr><td>Manutenção mensal (opcional)<small>só se quiserem; sem ela o app continua no ar</small></td><td class="v">+ R$ 200/mês</td></tr>
+    </table></div>
+    <p class="cap">Valores em reais aproximados, mudam com o dólar. O plano Nuvemshop vocês já pagam. O design (telas e ícones) é combinado à parte com o designer e não entra aqui.</p>
+  </div>
+
+  <div class="box seg">
+    <h3>Sem risco para você</h3>
+    <ul>
+      <li>Você acompanha o app <b>no seu celular</b> durante a construção e pede ajustes.</li>
+      <li>A <b>2ª metade só é paga quando o app estiver publicado</b> nas lojas.</li>
+      <li>Se a Apple ou o Google pedirem mudanças para aprovar o app, <b>eu ajusto sem custo</b>.</li>
+      <li><b>30 dias de correções grátis</b> depois do lançamento.</li>
+      <li>O app, os arquivos dele e as contas ficam <b>no nome da sua empresa</b>: se um dia eu parar, outro desenvolvedor continua.</li>
+      <li>Tudo por escrito: <b>contrato com tudo o que está incluso e as datas</b> e notícias toda semana pelo WhatsApp.</li>
+    </ul>
+  </div>
+
+  <div id="aprovacao">
+    <h3>Aprovar a proposta</h3>
+    <p>Escolha o pacote e toque em Aprovar. Não cobra nada agora: eu te mando o contrato pelo WhatsApp em até 1 dia útil, e a entrada só é paga com ele assinado.</p>
+    <div class="esc" role="radiogroup" aria-label="Pacote">
+      <label><input type="radio" name="pacote" value="Completo · R$ 3.000" checked> <b>Completo</b><span>R$ 3.000</span></label>
+      <label><input type="radio" name="pacote" value="Enxuto · R$ 2.500"> <b>Enxuto</b><span>R$ 2.500</span></label>
+    </div>
+    <input id="anome" type="text" autocomplete="name" placeholder="Seu nome (opcional)" aria-label="Seu nome (opcional)">
+    <button class="b1" id="aprovar" type="button">Aprovar proposta</button>
+    <span id="amsg" role="status"></span>
+    <div class="ou">
+      <a class="b2" data-whats href="https://wa.me/?text=Oi%2C%20vi%20a%20proposta%20do%20app%20e%20queria%20conversar%2015%20minutos.">💬 Prefiro conversar 15 min antes</a>
+      <button class="b2" id="socio" type="button">↗ Mandar para o sócio</button>
+    </div>
+    <p class="so-print">Para aprovar: responda no WhatsApp “Aprovo o pacote Completo” (ou Enxuto). Proposta válida até 28/12/2026.</p>
+  </div>
+  <span class="validade">Proposta válida até 28/12/2026</span>
+
+  <h3 style="margin-top:28px">Para depois do lançamento (opcional)</h3>
+  <div class="tbl"><table>
+    <tr><th>Função extra</th><th style="text-align:right">Valor</th></tr>
+    <tr><td>Avisos no celular da cliente (“nova coleção chegou”)</td><td class="v">R$ 400</td></tr>
+    <tr><td>Conta da cliente com login</td><td class="v">R$ 800</td></tr>
+    <tr><td>Cupons e promoções dentro do app</td><td class="v">R$ 500</td></tr>
+    <tr><td>“Avise-me quando chegar” para bolsas esgotadas</td><td class="v">R$ 300</td></tr>
+    <tr><td>Rastreio do pedido no app</td><td class="v">R$ 400</td></tr>
+  </table></div>
+</section>
+
+<!-- DÚVIDAS -->
+<section class="pg junto" id="duvidas">
+  <p class="eyebrow">Dúvidas comuns</p>
+  <h2>Antes de decidir</h2>
+  <div class="faq">
+    <div><b>Quando fica pronto?</b><p>Em 6 a 8 semanas, contadas a partir do dia em que chegam o design e os acessos (Nuvemshop e contas das lojas). Começando em dezembro, o app fica no ar entre o fim de janeiro e o começo de fevereiro de 2027.</p></div>
+    <div><b>E se eu não gostar?</b><p>Você vê o app no seu celular durante todo o trabalho e pede mudanças (2 vezes no Completo). A 2ª metade só é paga com o app publicado, e por 30 dias depois do lançamento eu corrijo qualquer erro sem custo.</p></div>
+    <div><b>Como pago?</b><p>Por Pix: metade na assinatura do contrato e metade quando o app estiver nas lojas. As taxas da Apple e do Google são pagas direto a elas, no cartão da empresa.</p></div>
+    <div><b>Tenho que pagar o design à parte?</b><p>O design (telas e ícones) é feito pelo designer e não entra neste valor; ele é combinado à parte. Eu monto o app seguindo o que ele entregar.</p></div>
+    <div><b>Depois do lançamento, quem cuida?</b><p>30 dias de suporte já estão incluídos. Depois, a manutenção é opcional (R$ 200/mês: atualizações que as lojas pedem, correções e pequenos ajustes). Sem ela o app continua no ar; quando a Apple ou o Google exigirem uma atualização (em geral 1 vez por ano), dá para contratar só aquele ajuste.</p></div>
+    <div><b>E se atrasar ou você sumir?</b><p>O prazo e o que está incluso ficam no contrato, e toda semana eu mando no WhatsApp o que ficou pronto, com o app para testar no seu celular. O app, os arquivos dele e as contas ficam no nome da sua empresa desde o 1º dia: nada fica preso comigo.</p></div>
+    <div><b>Por que esse valor, se app costuma ser caro?</b><p>Apps de loja feitos sob medida costumam custar a partir de R$ 15 mil. Aqui fica mais barato porque o pagamento, o estoque e os produtos já estão prontos na sua Nuvemshop e o design vem do designer: eu faço só o app e a ligação entre os dois.</p></div>
+    <div><b>Preciso entender de tecnologia?</b><p>Não. Na Nuvemshop basta tocar em “Autorizar” quando eu mandar o link (é como liberar um aplicativo no painel). As contas na Apple e no Google eu crio junto com você, numa chamada rápida.</p></div>
   </div>
 </section>
 
@@ -216,84 +360,50 @@ details.extra[open]{padding-bottom:10px}
 <section class="pg" id="fluxos">
   <p class="eyebrow">Como o app vai funcionar</p>
   <h2>O caminho da sua cliente, do início ao pedido</h2>
-  <p class="lead">Primeiro a visão geral, depois cada etapa em detalhe. Linha contínua é o caminho principal; tracejada é opcional ou depende da sua escolha nas perguntas.</p>
-  <div class="legend"><span><b></b> caminho principal</span><span><b class="d"></b> opcional / a definir</span><span>◆ escolha da cliente</span></div>
-  <div id="flows"></div>
-</section>
-
-<!-- PACOTES -->
-<section class="pg" id="pacotes">
-  <p class="eyebrow">Investimento</p>
-  <h2>Escolha o pacote da primeira versão</h2>
-  <p class="lead">Os dois incluem a publicação nas duas lojas e 30 dias de suporte após o lançamento.</p>
-  <div class="pk">
-    <div class="pc rec"><span class="badge">Recomendado</span>
-      <h3>MVP</h3><div class="price">R$ 3.000 <small>valor único</small></div>
-      <ul class="ck">
-        <li>Início com fotos grandes da coleção</li>
-        <li>Categorias e grade com 1, 2 ou 4 colunas</li>
-        <li>Página do produto com fotos, cor, preço e estoque</li>
-        <li>Busca e favoritos</li>
-        <li>Cesta e pagamento pelo checkout Nuvemshop</li>
-        <li>Botão de atendimento pelo WhatsApp</li>
-        <li>Publicação na App Store e no Google Play</li>
-        <li>2 rodadas de ajuste</li>
-      </ul></div>
-    <div class="pc">
-      <h3>Enxuto</h3><div class="price">R$ 2.500 <small>valor único</small></div>
-      <ul class="ck">
-        <li>Início, categorias, grade e produto</li>
-        <li>Cesta e pagamento pelo checkout Nuvemshop</li>
-        <li>Publicação na App Store e no Google Play</li>
-        <li>1 rodada de ajuste</li>
-      </ul>
-      <p class="no">Busca, favoritos e WhatsApp podem entrar depois, na fase 2.</p></div>
-  </div>
-  <h3 style="margin-top:24px">Fase 2 · opcional, depois do lançamento</h3>
-  <div class="tbl"><table>
-    <tr><th>Função</th><th style="text-align:right">Valor</th></tr>
-    <tr><td>Notificações no celular (lançamentos e promoções)</td><td class="v">R$ 400</td></tr>
-    <tr><td>Login e conta da cliente</td><td class="v">R$ 800</td></tr>
-    <tr><td>Cupons e promoções dentro do app</td><td class="v">R$ 500</td></tr>
-    <tr><td>"Avise-me quando chegar" para produtos esgotados</td><td class="v">R$ 300</td></tr>
-    <tr><td>Rastreio do pedido no app</td><td class="v">R$ 400</td></tr>
-  </table></div>
-  <div class="cond">
-    <div class="card"><h3>Pagamento</h3><p>50% na assinatura do contrato e 50% na publicação nas lojas.</p></div>
-    <div class="card"><h3>Manutenção</h3><p>Opcional: R$ 200/mês para atualizações exigidas pelas lojas, correções e pequenos ajustes.</p></div>
-    <div class="card"><h3>Não incluso</h3><p>Design (vem da sua equipe), taxas Apple (US$ 99/ano) e Google (US$ 25 uma vez) e o plano Nuvemshop.</p></div>
-  </div>
+  <ol class="passos">
+    <li><b>Abre o app</b><span>e vê a coleção em fotos grandes.</span></li>
+    <li><b>Encontra a bolsa</b><span>pelas categorias ou pela busca.</span></li>
+    <li><b>Escolhe a cor</b><span>e toca em Adicionar à cesta.</span></li>
+    <li><b>Paga</b><span>com Pix, cartão ou boleto, no pagamento da Nuvemshop.</span></li>
+    <li><b>Pedido no seu painel</b><span>da Nuvemshop, como uma venda do site.</span></li>
+    <li><b>Você só atualiza a Nuvemshop</b><span>produtos, preços e estoque mudam no app sozinhos.</span></li>
+  </ol>
+  <details class="extra" id="fluxodet"><summary><span><b>Ver o passo a passo em desenho</b> (melhor no computador)</span><span class="mais">Abrir</span></summary>
+    <div class="legend"><span><b></b> caminho principal</span><span><b class="d"></b> opcional / a definir</span><span>◆ escolha da cliente</span></div>
+    <div id="flows"></div>
+  </details>
 </section>
 
 <!-- PRAZO E PRÓXIMOS PASSOS -->
 <section class="pg" id="prazo">
-  <p class="eyebrow">Prazo estimado</p>
+  <p class="eyebrow">Prazo</p>
   <h2>6 a 8 semanas até as lojas</h2>
-  <p class="lead">Contadas a partir do recebimento do design e dos acessos à Nuvemshop e às contas das lojas.</p>
+  <p class="lead">Contadas a partir do dia em que chegam o design e os acessos. Começando em dezembro, o app fica no ar entre o fim de janeiro e o começo de fevereiro de 2027.</p>
   <div class="tl">
-    <div class="st"><div class="w">Semana 1</div><div class="dot"></div><div class="t"><h3>Base e integração</h3><p>App configurado e lendo produtos, fotos e estoque da Nuvemshop.</p></div></div>
+    <div class="st"><div class="w">Semana 1</div><div class="dot"></div><div class="t"><h3>Base</h3><p>App ligado à Nuvemshop, já mostrando produtos, fotos e estoque.</p></div></div>
     <div class="st"><div class="w">Semanas 2–4</div><div class="dot"></div><div class="t"><h3>Telas</h3><p>Início, categorias, produto, busca, favoritos e cesta, seguindo o design. Você acompanha pelo celular.</p></div></div>
-    <div class="st"><div class="w">Semana 5</div><div class="dot"></div><div class="t"><h3>Pagamento e testes</h3><p>Checkout, compra de teste e rodada de ajustes.</p></div></div>
-    <div class="st"><div class="w">Semanas 6–8</div><div class="dot"></div><div class="t"><h3>Publicação</h3><p>Envio para a App Store e o Google Play. A análise das lojas leva de alguns dias a 2 semanas.</p></div></div>
+    <div class="st"><div class="w">Semana 5</div><div class="dot"></div><div class="t"><h3>Pagamento e testes</h3><p>Compra de teste do começo ao fim e as mudanças que você pedir.</p></div></div>
+    <div class="st"><div class="w">Semanas 6–8</div><div class="dot"></div><div class="t"><h3>App nas lojas</h3><p>Eu envio para a App Store e o Google Play. A Apple e o Google revisam o app em alguns dias a 2 semanas.</p></div></div>
   </div>
   <p class="eyebrow" style="margin-top:24px">Próximos passos</p>
   <div class="steps">
-    <div class="card"><div class="k">1</div><h3>Responda</h3><p>As perguntas desta página, por aqui ou pelo WhatsApp.</p></div>
-    <div class="card"><div class="k">2</div><h3>Proposta final</h3><p>Escopo, pacote e datas fechados com base nas respostas.</p></div>
-    <div class="card"><div class="k">3</div><h3>Contrato</h3><p>Assinatura e 50% de entrada.</p></div>
-    <div class="card"><div class="k">4</div><h3>Início</h3><p>Acessos liberados e desenvolvimento começa.</p></div>
+    <div class="card"><div class="k">1</div><h3>Aprovar</h3><p>Um toque no botão Aprovar (ou uma mensagem no WhatsApp).</p></div>
+    <div class="card"><div class="k">2</div><h3>Contrato</h3><p>Eu mando em até 1 dia útil. Assinatura e 50% de entrada.</p></div>
+    <div class="card"><div class="k">3</div><h3>Acessos e design</h3><p>Liberação da Nuvemshop, contas das lojas e telas do designer.</p></div>
+    <div class="card"><div class="k">4</div><h3>App no ar</h3><p>Em 6 a 8 semanas, nas duas lojas.</p></div>
   </div>
-  </section>
+  <div class="acts"><a class="b1 dark" href="#aprovacao">Aprovar proposta</a><a class="bw" data-whats href="https://wa.me/?text=Oi%2C%20vi%20a%20proposta%20do%20app%20e%20queria%20conversar%2015%20minutos.">💬 Conversar 15 min</a></div>
+</section>
 
 <!-- PERGUNTAS -->
 <section class="pg" id="perguntas">
-  <p class="eyebrow">Para começar</p>
-  <h2>8 perguntas rápidas</h2>
-  <p class="lead">Só o que muda escopo, prazo e valor. Leva uns 3 minutos. Com as respostas eu envio a proposta final com datas exatas.</p>
-  <div class="how"><b>Como responder:</b> marque aqui mesmo, escreva seu nome e toque em <b>Enviar respostas</b>. Pode pular o que não souber agora.</div>
+  <p class="eyebrow">Opcional</p>
+  <h2>Quer adiantar? 8 perguntas rápidas</h2>
+  <p class="lead">Não é obrigatório para aprovar. Com estas respostas eu já começo com tudo certo. Leva uns 3 minutos e dá para pular o que não souber.</p>
+  <div class="how"><b>Como responder:</b> marque aqui mesmo e toque em <b>Enviar respostas</b>. Se preferir, toque em <b>Copiar</b> e cole no WhatsApp.</div>
   <label class="q" style="display:block"><span class="qt">Seu nome</span><input id="nome" type="text" autocomplete="name" placeholder="Como posso te chamar" style="width:100%;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--ink)"></label>
   <div id="qs"></div>
-  <p class="foot" style="margin-top:22px">Projeto Vitrine · proposta válida por 30 dias</p>
+  <p class="foot" style="margin-top:22px">Projeto Vitrine · proposta válida até 28/12/2026</p>
   <div class="send"><button class="btn" id="enviar" type="button">Enviar respostas</button><button class="btn sec" id="copiar" type="button">Copiar</button><span id="msg" role="status">Toque em Enviar quando terminar.</span></div>
 </section>
 
@@ -307,32 +417,32 @@ const Q = [
  {t:"Quantos pedidos por mês, mais ou menos?", ops:["Até 50","50 a 200","Mais de 200"]},
  {t:"Tem algum app de outra marca que vocês gostam? Qual?", txt:1},
  {tema:"Sua Nuvemshop"},
- {ess:1, t:"Quem administra a conta da Nuvemshop e pode liberar o acesso de integração?", txt:1},
+ {ess:1, t:"Quem cuida da conta da Nuvemshop e pode autorizar o app a ler os produtos? (é uma liberação no painel)", txt:1},
  {ess:1, t:"Quantos produtos e categorias, mais ou menos? Usam variação de cor?", txt:1},
  {t:"As fotos estão em boa resolução para tela cheia?", ops:["Sim","Parte delas","Ainda não"]},
  {t:"Formas de pagamento que usam:", ops:["Pix","Cartão","Boleto"], multi:1},
  {t:"Usam cupons ou promoções que precisam aparecer no app?", ops:["Sim","Não"]},
  {tema:"O que o app faz"},
- {ess:1, t:"Como a cliente finaliza a compra?", ops:["Checkout Nuvemshop","WhatsApp com a cesta","Os dois"]},
- {ess:1, t:"O que precisa estar no lançamento?", ops:["Busca","Favoritos","Botão WhatsApp","Notificações","Login/conta"], multi:1},
+ {ess:1, t:"Como a cliente finaliza a compra?", ops:["Pagamento da Nuvemshop","WhatsApp com a cesta","Os dois"]},
+ {ess:1, t:"O que precisa estar no lançamento?", ops:["Busca","Favoritos","Botão WhatsApp","Avisos no celular","Conta com login"], multi:1},
  {t:"Algo essencial que não apareceu nesta proposta?", txt:1},
  {tema:"Design e estilo"},
  {t:"Estilo preferido:", ops:["Minimalista (foto grande, pouco texto)","Moderno (cards, ícones com borda, cor)","Misto"]},
  {t:"Menu do app:", ops:["Barra embaixo (início, busca, favoritos, cesta)","Menu lateral"]},
- {t:"Quem faz o design e quando entrega? Em qual ferramenta (ex.: Figma)?", txt:1},
+ {t:"Quem faz o design e quando entrega? Em qual programa (ex.: Figma)?", txt:1},
  {t:"O design vai incluir ícone do app e tela de abertura?", ops:["Sim","Não","Não sei"]},
  {tema:"Lojas de aplicativo"},
  {ess:1, t:"As contas Apple e Google ficarão em nome de:", ops:["Empresa (CNPJ)","Pessoa física","Já existem"]},
- {t:"A empresa tem número D-U-N-S? (a Apple pede para conta de empresa; é gratuito)", ops:["Sim","Não","Não sei"]},
+ {t:"A empresa tem número D-U-N-S? (um cadastro gratuito que a Apple pede para contas de empresa; eu ajudo a tirar)", ops:["Sim","Não","Não sei"]},
  {t:"Já existe política de privacidade publicada? (as duas lojas exigem)", ops:["Sim","Não"]},
  {tema:"Prazo e combinados"},
  {ess:1, t:"Há uma data desejada para o lançamento (campanha, data especial)?", txt:1},
- {ess:1, t:"Pacote de interesse:", ops:["MVP R$ 3.000","Enxuto R$ 2.500","Quero conversar"]},
+ {ess:1, t:"Pacote de interesse:", ops:["Completo R$ 3.000","Enxuto R$ 2.500","Quero conversar"]},
  {t:"Interesse na manutenção mensal (R$ 200/mês)?", ops:["Sim","Decidir depois"]},
  {t:"Posso mostrar o app no meu portfólio (imagens, sem dados da empresa)?", ops:["Sim","Não"]}
 ];
 const L = "ABCDEFG";
-// Essenciais (o que muda preço e prazo) primeiro; o resto fica num bloco opcional, como no onboarding de freelancers.
+// Essenciais (o que muda preço e prazo) primeiro; o resto fica num bloco opcional.
 let n = 0;
 const qHtml = q => {
   n++; q.n = n;
@@ -350,8 +460,22 @@ document.getElementById("qs").innerHTML = ess +
   `<details class="extra"><summary><span><b>Quer adiantar?</b> ${nExtra} perguntas opcionais</span><span class="mais">Abrir</span></summary>
    <p class="lead" style="margin:10px 0 0">Se preferir, respondemos juntos depois da assinatura.</p>${extra}</details>`;
 
-// 📨 Envio das respostas por e-mail (FormSubmit). DESTINO: o e-mail ou o código que o FormSubmit dá após a 1ª confirmação.
+// 📨 Envio por e-mail (FormSubmit). DESTINO: o e-mail ou o código que o FormSubmit dá após a 1ª confirmação.
 const DESTINO = "msamuelmuniz@gmail.com";
+// 💬 WhatsApp: coloque aqui o número com DDI+DDD, só dígitos (ex.: "5511900000000"). Vazio = o WhatsApp abre e a pessoa escolhe a conversa.
+const WHATS = "";
+const wa = txt => "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(txt);
+document.querySelectorAll("[data-whats]").forEach(a => { a.href = wa("Oi, vi a proposta do app e queria conversar 15 minutos. Qual horário fica bom para você?"); a.target = "_blank"; a.rel = "noopener"; });
+
+async function envia(dados){
+  const r = await fetch("https://formsubmit.co/ajax/" + DESTINO, { method:"POST",
+    headers:{ "Content-Type":"application/json", "Accept":"application/json" },
+    body: JSON.stringify(Object.assign({ _template:"box", _captcha:"false" }, dados)) });
+  const j = await r.json().catch(()=>({}));
+  if (/activat/i.test(j.message || "")) return "ativar";
+  if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status);
+  return "ok";
+}
 function respostas(){
   const linhas = ["Respostas · Projeto Vitrine"];
   const nome = document.getElementById("nome").value.trim();
@@ -365,6 +489,37 @@ function respostas(){
   });
   return linhas.join("\n");
 }
+
+/* ---------- Aprovar (2 toques: escolher pacote → Aprovar) ---------- */
+const pacote = () => (document.querySelector("input[name=pacote]:checked")||{}).value || "Completo · R$ 3.000";
+document.querySelectorAll("[data-aprovar]").forEach(b => b.addEventListener("click", () => {
+  const v = b.dataset.aprovar; document.querySelectorAll("input[name=pacote]").forEach(i => i.checked = i.value === v);
+  document.getElementById("aprovacao").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+}));
+document.getElementById("aprovar").addEventListener("click", async () => {
+  const b = document.getElementById("aprovar"), msg = document.getElementById("amsg"), p = pacote();
+  const nome = document.getElementById("anome").value.trim() || document.getElementById("nome").value.trim();
+  const viaWhats = `<a href="${wa("Aprovo a proposta do app: pacote " + p + ".")}" target="_blank" rel="noopener">enviar pelo WhatsApp</a>`;
+  b.disabled = true; msg.textContent = "Enviando…";
+  try {
+    const st = await envia({ _subject:"✅ Proposta aprovada · Projeto Vitrine · " + p, aprovacao:"Proposta APROVADA", pacote:p,
+      nome: nome || "(sem nome)", respostas: respostas() });
+    if (st === "ativar") { b.disabled = false; msg.innerHTML = "Falta só um detalhe do meu lado. Por enquanto, toque para " + viaWhats + "."; return; }
+    b.textContent = "Aprovado ✓";
+    msg.innerHTML = "Recebi sua aprovação do pacote <b>" + p + "</b>. Obrigado! Te mando o contrato pelo WhatsApp em até 1 dia útil.";
+  } catch (e) {
+    console.warn("aprovar:", e);
+    b.disabled = false; msg.innerHTML = "Não consegui enviar agora. Toque para " + viaWhats + ".";
+  }
+});
+document.getElementById("socio").addEventListener("click", async () => {
+  const msg = document.getElementById("amsg"), url = location.href.split("#")[0];
+  const txt = "Proposta do app da loja: Completo R$ 3.000 (ou Enxuto R$ 2.500), 50% para começar e 50% com o app publicado. Taxas Apple/Google ≈ R$ 700 no 1º ano. Pronto em 6 a 8 semanas. Veja: " + url;
+  if (navigator.share) { try { await navigator.share({ title:"Projeto Vitrine", text: txt }); return; } catch(e) { if (e.name === "AbortError") return; } }
+  location.href = wa(txt);
+});
+
+/* ---------- Respostas ---------- */
 document.getElementById("enviar").addEventListener("click", async () => {
   const b = document.getElementById("enviar"), msg = document.getElementById("msg");
   if (!DESTINO) { msg.textContent = "Envio ainda não configurado: use Copiar e cole no WhatsApp."; return; }
@@ -374,13 +529,8 @@ document.getElementById("enviar").addEventListener("click", async () => {
                                       : vazias + " das 8 perguntas principais ficaram sem resposta. Enviar assim mesmo?")) return;
   b.disabled = true; msg.textContent = "Enviando…";
   try {
-    const r = await fetch("https://formsubmit.co/ajax/" + DESTINO, { method:"POST",
-      headers:{ "Content-Type":"application/json", "Accept":"application/json" },
-      body: JSON.stringify({ _subject:"Respostas · Projeto Vitrine", _template:"box", _captcha:"false",
-        nome: document.getElementById("nome").value.trim() || "(sem nome)", respostas: respostas() }) });
-    const j = await r.json().catch(()=>({}));
-    if (/activat/i.test(j.message || "")) { b.disabled = false; msg.textContent = "Quase lá: falta ativar o envio (e-mail do FormSubmit). Por enquanto, toque em Copiar e cole no WhatsApp."; return; }
-    if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status);
+    const st = await envia({ _subject:"Respostas · Projeto Vitrine", nome: document.getElementById("nome").value.trim() || "(sem nome)", respostas: respostas() });
+    if (st === "ativar") { b.disabled = false; msg.textContent = "Quase lá: falta ativar o envio. Por enquanto, toque em Copiar e cole no WhatsApp."; return; }
     b.textContent = "Enviado ✓"; msg.textContent = "Recebi suas respostas, obrigado! Em breve mando a proposta final.";
   } catch (e) {
     console.warn("envio:", e);
@@ -392,6 +542,8 @@ document.getElementById("copiar").addEventListener("click", () => {
   const falha = () => { const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); msg.textContent="Selecionei o texto: use Copiar do celular."; };
   if (navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>{ msg.textContent="Copiado! Agora é só colar no WhatsApp."; }, falha); else falha();
 });
+// Na impressão, abre os fluxogramas recolhidos
+addEventListener("beforeprint", () => { const d = document.getElementById("fluxodet"); if (d) d.open = true; });
 
 /* ---------- Fluxos (SVG limpo) ---------- */
 const F = [
@@ -495,9 +647,10 @@ function desenha(f){
 const box=document.getElementById("flows");
 F.forEach((f,i)=>{ f.i=i;
   const d=document.createElement("div"); d.className="flow";
-  d.innerHTML=`<div class="head">${i?`<span class="n">${i}</span>`:""}<h3>${f.t}</h3></div><p>${f.d}</p><p class="swipe">Deslize o desenho para o lado →</p><div class="svgbox"></div>`;
+  d.innerHTML=`<div class="head">${i?`<span class="n">${i}</span>`:""}<h3>${f.t}</h3></div><p>${f.d}</p><div class="svgbox"></div>`;
   d.querySelector(".svgbox").appendChild(desenha(f)); box.appendChild(d);
 });
+
 </script>
 </body>
 </html>

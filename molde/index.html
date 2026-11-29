@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prévia do app · Projeto Vitrine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#111;--mut:#777;--line:#e6e6e6;--bg:#fff;--serif:"Bodoni Moda","Didot","Georgia",serif;--sans:"Jost","Helvetica Neue",Arial,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#f1f1f1;font-family:var(--sans);color:var(--ink)}
+  body{display:flex;justify-content:center}
+  .app{width:390px;height:844px;background:var(--bg);position:relative;overflow:hidden}
+  .screen{position:absolute;inset:0;display:none;flex-direction:column}
+  .screen.on{display:flex}
+  button{background:none;border:0;font:inherit;color:inherit;cursor:pointer}
+  .up{text-transform:uppercase;letter-spacing:.08em}
+  .xs{font-size:10px}.sm{font-size:11px}.md{font-size:13px}
+  /* barra superior */
+  .top{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:3}
+  .top.over{position:absolute;top:28px;left:0;right:0;color:#111}
+  .status{height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:12px;font-weight:500;z-index:4}
+  .status.over{position:absolute;top:0;left:0;right:0}
+  .brand{font-family:var(--serif);font-size:30px;letter-spacing:.18em;font-weight:400}
+  .icons{display:flex;gap:16px;align-items:center}
+  .ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.2}
+  .badge{font-size:10px;margin-left:2px}
+  /* home */
+  .hero{position:absolute;inset:0}
+  .hero svg{width:100%;height:100%;display:block}
+  .hero-txt{position:absolute;left:18px;right:18px;bottom:46px;z-index:2}
+  .hero-txt h2{font-weight:400;font-size:13px;letter-spacing:.14em}
+  .hero-txt p{margin-top:6px;font-size:11px;color:#333;letter-spacing:.06em}
+  .dots{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;z-index:2}
+  .dots i{width:4px;height:4px;border-radius:50%;background:#bbb}.dots i.a{background:#111;height:14px;border-radius:2px}
+  .cats{position:absolute;left:18px;top:100px;display:flex;gap:18px;z-index:2}
+  .cats span{font-size:11px;letter-spacing:.1em;color:#444}.cats span.a{color:#111;border-bottom:1px solid #111;padding-bottom:2px}
+  /* menu */
+  .tabs{display:flex;gap:22px;padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+  .tabs span{font-size:12px;letter-spacing:.1em;color:var(--mut)}.tabs span.a{color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:6px}
+  .mlist{padding:22px 18px;display:flex;flex-direction:column;gap:20px}
+  .mlist a{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);text-decoration:none;cursor:pointer}
+  .mlist a.hl{font-weight:500}
+  .mfoot{margin-top:auto;padding:18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px;color:var(--mut)}
+  /* lista */
+  .lhead{display:flex;justify-content:space-between;align-items:center;padding:6px 18px 12px}
+  .grid-tg{display:flex;gap:12px;align-items:center}
+  .grid-tg button{opacity:.35}.grid-tg button.a{opacity:1}
+  .scroll{flex:1;overflow:auto}
+  .grid{display:grid;gap:2px 2px}
+  .card{cursor:pointer}
+  .card .img{aspect-ratio:3/4;background:#f3f1ee}
+  .card .img svg{width:100%;height:100%;display:block}
+  .card .info{padding:8px 8px 18px}
+  .card .nm{font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+  .card .pr{font-size:10px;margin-top:3px;color:#333}
+  .g4 .card .info{display:none}
+  .g1 .card .nm,.g1 .card .pr{font-size:12px}
+  /* produto */
+  .pimg{height:540px;position:relative}
+  .pimg svg{width:100%;height:100%;display:block}
+  .pdots{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+  .pdots i{width:5px;height:5px;border-radius:50%;background:#c8c8c8}.pdots i.a{background:#111}
+  .pinfo{padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;justify-content:space-between;align-items:baseline}
+  .sw{display:flex;gap:10px;margin-top:4px}
+  .sw i{width:22px;height:22px;border:1px solid #ddd}
+  .sw i.a{outline:1px solid #111;outline-offset:2px}
+  .cta{position:absolute;left:0;right:0;bottom:0;display:flex;border-top:1px solid var(--ink)}
+  .cta button{flex:1;height:56px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .cta .pri{background:var(--ink);color:#fff}
+  .cta .fav{flex:0 0 64px;border-right:1px solid var(--ink)}
+  /* carrinho */
+  .citem{display:flex;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .citem .img{width:96px;height:128px;flex:none}
+  .citem .img svg{width:100%;height:100%}
+  .citem .d{display:flex;flex-direction:column;gap:6px;flex:1}
+  .qty{display:flex;gap:16px;align-items:center;margin-top:auto;font-size:12px}
+  .qty b{font-weight:400;border:1px solid var(--line);width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center}
+  .tot{padding:16px 18px;display:flex;flex-direction:column;gap:6px;margin-top:auto;border-top:1px solid var(--line)}
+  .toast{position:absolute;left:18px;right:18px;bottom:72px;background:#111;color:#fff;padding:12px 14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:none;z-index:9}
+  /* busca */
+  .sbox{margin:8px 18px 18px;border-bottom:1px solid var(--ink);padding:10px 0;display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mut)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 18px}
+  .chips span{border:1px solid var(--line);padding:6px 10px;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HOME -->
+  <section class="screen" id="home">
+    <div class="status over"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="hero" id="heroImg"></div>
+    <div class="top over">
+      <button data-go="menu" aria-label="menu"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+      <div class="brand">MARCA</div>
+      <div class="icons">
+        <button data-go="busca"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></button>
+        <button data-go="carrinho"><svg class="ico" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="badge cartN">0</span></button>
+      </div>
+    </div>
+    <div class="cats"><span class="a">BOLSAS</span><span>MOCHILAS</span><span>CARTEIRAS</span></div>
+    <div class="dots"><i class="a"></i><i></i><i></i><i></i></div>
+    <div class="hero-txt">
+      <h2>NOVA COLEÇÃO · COURO NATURAL</h2>
+      <p class="up">Ver tudo →</p>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="screen" id="menu">
+    <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="top">
+      <button data-go="home"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="brand" style="font-size:22px">MARCA</div>
+      <div style="width:20px"></div>
+    </div>
+    <div class="tabs"><span class="a">BOLSAS</span><span>ACESSÓRIOS</span><span>OUTLET</span></div>
+    <div class="mlist">
+      <a class="hl" data-go="lista">Novidades</a>
+      <a data-go="lista">Ver tudo</a>
+      <a data-go="lista">Bolsas de ombro</a>
+      <a data-go="lista">Tote</a>
+      <a data-go="lista">Transversais</a>
+      <a data-go="lista">Clutches</a>
+      <a data-go="lista">Mochilas</a>
+      <a data-go="lista">Carteiras</a>
+      <a data-go="lista">Couro</a>
+    </div>
+    <div class="mfoot">
+      <span class="sm up">Minha conta</span><span class="sm up">Favoritos</span><span class="sm up">Ajuda · Trocas</span>
+    </div>
+  </section>
+
+  <!-- LISTA -->
+  <section class="screen" id="lista">
+    <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="top">
+      <button data-go="menu"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="brand" style="font-size:22px">MARCA</div>
+      <div class="icons">
+        <button data-go="carrinho"><svg class="ico" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="badge cartN">0</span></button>
+      </div>
+    </div>
+    <div class="lhead">
+      <span class="sm up">Bolsas de ombro · 24</span>
+      <div class="grid-tg">
+        <button data-cols="1" aria-label="1 coluna"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16"/></svg></button>
+        <button data-cols="2" class="a" aria-label="2 colunas"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="8" height="14"/><rect x="13" y="5" width="8" height="14"/></svg></button>
+        <button data-cols="4" aria-label="4 colunas"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg></button>
+        <span class="xs up" style="margin-left:6px">Filtros</span>
+      </div>
+    </div>
+    <div class="scroll"><div class="grid" id="grid"></div></div>
+  </section>
+
+  <!-- PRODUTO -->
+  <section class="screen" id="produto">
+    <div class="pimg" id="pimg"></div>
+    <div class="status over"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="top over">
+      <button data-go="lista"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div></div>
+      <div class="icons"><button data-go="carrinho"><svg class="ico" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="badge cartN">0</span></button></div>
+    </div>
+    <div class="pinfo">
+      <div class="row"><span class="md up" id="pnm">Bolsa de ombro couro</span><span class="md" id="ppr">R$ 389,90</span></div>
+      <span class="xs" style="color:var(--mut)">Couro legítimo · 28 × 20 × 9 cm · Ref. 0001</span>
+      <span class="xs up" style="margin-top:6px">Cor: <span id="pcor">Caramelo</span></span>
+      <div class="sw" id="psw"></div>
+      <span class="xs up" style="margin-top:6px;text-decoration:underline">Composição, cuidados e entrega</span>
+    </div>
+    <div class="toast" id="toast">Adicionado à cesta</div>
+    <div class="cta">
+      <button class="fav"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+      <button class="pri" id="add">Adicionar</button>
+    </div>
+  </section>
+
+  <!-- CARRINHO -->
+  <section class="screen" id="carrinho">
+    <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="top">
+      <button data-go="lista"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <span class="md up">Cesta (<span class="cartN">0</span>)</span>
+      <div style="width:20px"></div>
+    </div>
+    <div id="citems"></div>
+    <div class="tot">
+      <div class="row"><span class="sm up">Frete</span><span class="sm">Calculado no checkout</span></div>
+      <div class="row"><span class="md up">Total</span><span class="md" id="ctot">R$ 0,00</span></div>
+      <span class="xs" style="color:var(--mut)">Pagamento seguro pelo checkout da loja (Nuvemshop)</span>
+    </div>
+    <div class="cta" style="position:relative"><button class="pri">Continuar</button></div>
+  </section>
+
+  <!-- BUSCA -->
+  <section class="screen" id="busca">
+    <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="top">
+      <button data-go="home"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="md up">Buscar</span><div style="width:20px"></div>
+    </div>
+    <div class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span class="up">Pesquisar produtos</span></div>
+    <span class="xs up" style="padding:0 18px 10px;color:var(--mut)">Buscas populares</span>
+    <div class="chips"><span>Bolsa preta</span><span>Tote couro</span><span>Transversal</span><span>Clutch festa</span><span>Mochila</span></div>
+    <span class="xs up" style="padding:6px 18px 10px;color:var(--mut)">Vistos recentemente</span>
+    <div class="grid" id="recent" style="grid-template-columns:repeat(4,1fr);padding:0 0"></div>
+  </section>
+
+</div>
+
+<script>
+// ---- Produtos fictícios (no app real virão da API Nuvemshop) ----
+const P=[
+ {n:"Bolsa de ombro couro",p:389.9,c:"#a8743f",k:"ombro",cn:"Caramelo"},
+ {n:"Tote grande",p:459.9,c:"#1c1c1c",k:"tote",cn:"Preto"},
+ {n:"Transversal mini",p:279.9,c:"#e9e1d3",k:"cross",cn:"Off-white"},
+ {n:"Clutch estruturada",p:229.9,c:"#6b1f2a",k:"clutch",cn:"Vinho"},
+ {n:"Bolsa saco",p:349.9,c:"#6f6a4a",k:"bucket",cn:"Oliva"},
+ {n:"Tote trançada",p:399.9,c:"#c9a77c",k:"tote",cn:"Areia"},
+ {n:"Bolsa de ombro meia-lua",p:319.9,c:"#3b2a20",k:"ombro",cn:"Café"},
+ {n:"Transversal com corrente",p:299.9,c:"#1c1c1c",k:"cross",cn:"Preto"},
+];
+const brl=v=>"R$ "+v.toFixed(2).replace(".",",");
+// Ilustração da bolsa (placeholder de foto)
+function bag(color,kind,bgTop="#f4f1ec",bgBot="#e7e1d8",big=false){
+  const id="g"+Math.random().toString(36).slice(2,7);
+  const shade=`<linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>`;
+  let b="";
+  if(kind==="tote") b=`<path d="M118 150 Q150 60 182 150" fill="none" stroke="${color}" stroke-width="7"/><path d="M90 150h120l12 150H78z" fill="${color}"/><path d="M90 150h120l12 150H78z" fill="url(#${id}s)"/>`;
+  else if(kind==="ombro") b=`<path d="M100 180 Q150 40 200 180" fill="none" stroke="${color}" stroke-width="6"/><path d="M85 180h130q8 0 8 10l-8 85q-2 15-18 15H103q-16 0-18-15l-8-85q0-10 8-10z" fill="${color}"/><path d="M85 180h130q8 0 8 10l-8 85q-2 15-18 15H103q-16 0-18-15l-8-85q0-10 8-10z" fill="url(#${id}s)"/><path d="M84 182h132l-10 45H94z" fill="#000" opacity=".12"/>`;
+  else if(kind==="cross") b=`<path d="M108 205 L60 40 M192 205 L240 40" stroke="${color}" stroke-width="3" fill="none" opacity=".9"/><rect x="100" y="200" width="100" height="72" rx="10" fill="${color}"/><rect x="100" y="200" width="100" height="72" rx="10" fill="url(#${id}s)"/><path d="M100 212q50 38 100 0v-2H100z" fill="#000" opacity=".13"/><circle cx="150" cy="232" r="4" fill="#c8a960"/>`;
+  else if(kind==="clutch") b=`<rect x="80" y="200" width="140" height="70" rx="6" fill="${color}"/><rect x="80" y="200" width="140" height="70" rx="6" fill="url(#${id}s)"/><path d="M80 206 L150 245 L220 206" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="2"/><rect x="143" y="238" width="14" height="8" fill="#c8a960"/>`;
+  else b=`<path d="M120 150 Q150 70 180 150" fill="none" stroke="${color}" stroke-width="5"/><path d="M100 150q50 -14 100 0l18 120q-68 30 -136 0z" fill="${color}"/><path d="M100 150q50 -14 100 0l18 120q-68 30 -136 0z" fill="url(#${id}s)"/><path d="M104 160q46 12 92 0" stroke="#000" stroke-opacity=".2" fill="none" stroke-width="2"/>`;
+  const vb=big?"0 0 300 400":"0 0 300 400";
+  return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bgTop}"/><stop offset="1" stop-color="${bgBot}"/></linearGradient>${shade}</defs><rect width="300" height="400" fill="url(#${id})"/><ellipse cx="150" cy="${kind==='clutch'||kind==='cross'?282:305}" rx="80" ry="7" fill="#000" opacity=".08"/>${b}</svg>`;
+}
+const $=s=>document.querySelector(s);
+// home
+$("#heroImg").innerHTML=bag("#a8743f","ombro","#efe9e0","#d9cfc1",true);
+// grade
+function renderGrid(cols){
+  const g=$("#grid");g.className="grid g"+cols;g.style.gridTemplateColumns=`repeat(${cols},1fr)`;
+  g.innerHTML=P.concat(P).map((x,i)=>`<div class="card" data-i="${i%P.length}"><div class="img">${bag(x.c,x.k)}</div><div class="info"><div class="nm">${x.n}</div><div class="pr">${brl(x.p)}</div></div></div>`).join("");
+  document.querySelectorAll(".grid-tg button").forEach(b=>b.classList.toggle("a",b.dataset.cols==cols));
+}
+renderGrid(2);
+document.querySelectorAll(".grid-tg button").forEach(b=>b.onclick=()=>renderGrid(+b.dataset.cols));
+// produto
+let cur=0;const cart=[];
+function openP(i){cur=i;const x=P[i];
+  $("#pimg").innerHTML=bag(x.c,x.k,"#f4f1ec","#e2dbd0",true)+`<div class="pdots"><i class="a"></i><i></i><i></i><i></i></div>`;
+  $("#pnm").textContent=x.n;$("#ppr").textContent=brl(x.p);$("#pcor").textContent=x.cn;
+  $("#psw").innerHTML=["#a8743f","#1c1c1c","#e9e1d3","#6b1f2a"].map(c=>`<i style="background:${c}" class="${c===x.c?'a':''}"></i>`).join("");
+  go("produto");}
+document.addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openP(+c.dataset.i);
+  const g=e.target.closest("[data-go]");if(g)go(g.dataset.go);});
+$("#add").onclick=()=>{cart.push(cur);renderCart();const t=$("#toast");t.style.display="block";setTimeout(()=>t.style.display="none",1400);};
+function renderCart(){
+  document.querySelectorAll(".cartN").forEach(n=>n.textContent=cart.length);
+  $("#citems").innerHTML=cart.map(i=>{const x=P[i];return `<div class="citem"><div class="img">${bag(x.c,x.k)}</div><div class="d"><span class="sm up">${x.n}</span><span class="sm">${brl(x.p)}</span><span class="xs" style="color:var(--mut)">${x.cn} · Único</span><div class="qty"><b>−</b>1<b>+</b></div></div></div>`}).join("");
+  $("#ctot").textContent=brl(cart.reduce((s,i)=>s+P[i].p,0));
+}
+$("#recent").innerHTML=P.slice(0,4).map((x,i)=>`<div class="card" data-i="${i}"><div class="img">${bag(x.c,x.k)}</div></div>`).join("");
+// rotas por hash (#home, #menu, #lista, #lista1, #lista4, #produto, #carrinho, #busca)
+function go(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);}
+function boot(){let h=(location.hash||"#home").slice(1);
+  if(h==="lista1"){renderGrid(1);h="lista"} if(h==="lista4"){renderGrid(4);h="lista"}
+  if(h==="produto"){openP(0);return} if(h==="carrinho"){cart.push(0,3);renderCart()}
+  go(h);}
+boot();
+</script>
+</body>
+</html>
