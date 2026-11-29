@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Projeto Vitrine · App da loja</title>
-<meta name="description" content="Proposta do aplicativo da loja para iPhone e Android: R$ 3.000, pronto em 6 a 8 semanas, ligado à Nuvemshop.">
+<meta name="description" content="Proposta do aplicativo da loja para iPhone e Android, ligado à Nuvemshop: pacotes, prazo e como seguir.">
 <meta property="og:title" content="Projeto Vitrine · o app da sua loja">
-<meta property="og:description" content="App para iPhone e Android ligado à sua Nuvemshop. R$ 3.000 (ou R$ 2.500), 50% só com o app no ar. Pronto em 6 a 8 semanas.">
+<meta property="og:description" content="App para iPhone e Android ligado à sua Nuvemshop. Valor a combinar numa conversa de 15 min. Pronto em 6 a 8 semanas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -192,6 +192,36 @@ textarea:focus,.op:focus-within{outline:2px solid var(--acc);outline-offset:1px}
 }
 @media (prefers-reduced-motion:no-preference){.op{transition:background .15s,border-color .15s}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ---- Minimalista (29/11/2026): fundo claro, preto e branco, sem caixas pesadas ---- */
+body{background:#faf8f5}
+section.pg{background:transparent;box-shadow:none;border-bottom:1px solid var(--line);border-radius:0;padding:44px 4px;margin:0}
+section.pg:not(.cover)>.eyebrow:first-child:before{content:none}
+section.pg.cover{background:transparent;color:var(--ink);min-height:0;padding:40px 4px 44px}
+.cover .eyebrow{color:var(--mut)}
+.cover p{color:var(--mut)}
+.phone{display:none}
+.preco{background:transparent;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:16px 0}
+.preco .s{color:var(--mut)}.preco .s b{color:var(--ink)}
+.mini{color:var(--mut)}.mini a{color:var(--ink)!important}
+.b1,.b1.dark{background:var(--ink);color:#fff;border-radius:999px}
+.b2,.b2.dark{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.bw{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.top{background:rgba(250,248,245,.92)}
+.pc{background:transparent;border:1px solid var(--line)}
+.pc.rec{border:1px solid var(--ink)}
+.badge{background:var(--ink)}
+.box,.seg{background:transparent;border:0;border-left:2px solid var(--ink);border-radius:0;padding:4px 0 4px 16px}
+#aprovacao{background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:6px}
+#aprovacao p{color:var(--mut)}
+.esc label{border-color:var(--line)}
+.esc label:has(input:checked){border-color:var(--ink);background:#f1ece6}
+.esc span{color:var(--mut)}
+.esc input{accent-color:var(--ink)}
+#aprovacao input[type=text]{background:#fff;color:var(--ink);border-color:var(--line)}
+#amsg{color:var(--ink)}#amsg a{color:var(--acc)}
+.ou .b2{color:var(--ink);border-color:var(--ink)}
+details.extra{background:transparent}
+@media (max-width:720px){section.pg{padding:32px 2px}section.pg.cover{padding:24px 2px 32px}}
 @page{size:A4 portrait;margin:12mm}
 @media print{
   body{background:#fff;padding:0;font-size:12.5px}
@@ -215,54 +245,31 @@ textarea:focus,.op:focus-within{outline:2px solid var(--acc);outline-offset:1px}
 </style>
 </head>
 <body>
-<header class="top"><span class="brand">Projeto Vitrine</span><a class="cta" href="#aprovacao">Aprovar</a></header>
+<header class="top"><span class="brand">Projeto Vitrine</span><a class="cta" href="#aprovacao">Quero seguir</a></header>
 <div class="wrap">
 
-<!-- CAPA: o que é + quanto custa + o que fazer, tudo na 1ª tela -->
+<!-- 1. CAPA: o que é + como funciona o valor + o que fazer -->
 <section class="pg cover">
   <div class="phone" aria-hidden="true"><img src="img/home.png" alt=""></div>
   <p class="eyebrow">Proposta para a sua loja · válida até 28/12/2026</p>
   <h1>O app da sua loja de bolsas</h1>
-  <p>Para iPhone e Android, ligado à sua Nuvemshop: a coleção em fotos grandes e a compra em poucos toques.</p>
-  <div class="preco"><span class="v">R$ 3.000</span><span class="s">valor único · <b>pronto em 6 a 8 semanas</b> (no ar até o começo de fevereiro de 2027)<br>50% para começar e 50% só com o app publicado<br>+ ≈ R$ 700 de taxas da Apple e do Google no 1º ano, pagas direto a elas</span></div>
+  <p>Para iPhone e Android, ligado à sua Nuvemshop: a coleção em fotos grandes e a compra em poucos toques. Você continua cadastrando tudo na Nuvemshop, e o app atualiza sozinho.</p>
+  <div class="preco"><span class="v">Valor a combinar</span><span class="s">numa conversa rápida de 15 min, conforme o pacote<br><b>Pronto em 6 a 8 semanas</b> · por Pix, 50% para começar e 50% só com o app publicado</span></div>
   <div class="acts">
-    <a class="b1" href="#pacotes">Ver o que inclui e aprovar →</a>
     <a class="bw" data-whats href="https://wa.me/?text=Oi%2C%20vi%20a%20proposta%20do%20app%20e%20queria%20conversar%2015%20minutos.">💬 Conversar 15 min no WhatsApp</a>
+    <a class="b1" href="#pacotes">Ver os pacotes →</a>
   </div>
-  <p class="mini">Também há uma opção mais simples por R$ 2.500. Aprovar aqui não cobra nada: é o sinal verde para eu mandar o contrato.</p>
+  <p class="mini">Feito por Samuel Muniz, desenvolvedor. <a href="molde/" target="_blank" rel="noopener" style="color:#fff">Toque aqui para ver a prévia do app</a>.</p>
 </section>
 
-<!-- RESUMO -->
-<section class="pg junto">
-  <p class="eyebrow">Em resumo</p>
-  <h2>Um app, duas lojas, nenhum trabalho a mais</h2>
-  <p class="lead">Vocês continuam cadastrando produtos, fotos e preços na Nuvemshop como hoje, e tudo aparece no app sozinho.</p>
-  <div class="grid3">
-    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></div>
-      <h3>O que é</h3><p>Um app com o nome da sua marca na App Store (iPhone) e no Google Play (Android), com vitrine, categorias, busca, favoritos e cesta.</p></div>
-    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12.5h-13z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div>
-      <h3>Como vende</h3><p>O pagamento é o mesmo da sua loja Nuvemshop (Pix, cartão, boleto e frete). O pedido cai no painel que vocês já usam.</p></div>
-    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c2.4.2 4.2 1.8 4.9 4.7"/></svg></div>
-      <h3>Quem faz</h3><p><b>Samuel Muniz</b>, desenvolvedor formado em Análise e Desenvolvimento de Sistemas: faz o app, liga à Nuvemshop, publica nas lojas e dá o suporte. O visual (telas e ícones) vem do designer.</p></div>
-  </div>
-  <div class="shots">
-    <figure><img src="img/home.png" alt="Prévia: tela de início com foto grande da coleção" loading="lazy"><figcaption>Início</figcaption></figure>
-    <figure><img src="img/lista.png" alt="Prévia: grade de produtos" loading="lazy"><figcaption>Grade de bolsas</figcaption></figure>
-    <figure><img src="img/produto.png" alt="Prévia: página do produto" loading="lazy"><figcaption>Produto</figcaption></figure>
-  </div>
-  <p class="cap">Prévia do estilo que eu montei para esta proposta. As telas finais seguem o design escolhido.</p>
-  <div class="acts"><a class="b2 dark" href="molde/" target="_blank" rel="noopener">▶ Tocar na prévia como se fosse o app</a></div>
-</section>
-
-<!-- INVESTIMENTO + APROVAÇÃO -->
+<!-- 2. PACOTES + SEM RISCO -->
 <section class="pg" id="pacotes">
-  <p class="eyebrow">Investimento</p>
-  <h2>Escolha o pacote e aprove</h2>
-  <p class="lead">Valor fechado, sem surpresa. Nos dois eu coloco o app na App Store e no Google Play, com 30 dias de suporte depois do lançamento.</p>
+  <p class="eyebrow">Pacotes</p>
+  <h2>Escolha o que faz sentido para a loja</h2>
+  <p class="lead">Nos dois eu coloco o app na App Store e no Google Play, com 30 dias de suporte depois do lançamento. Dá para tirar ou trocar itens na conversa.</p>
   <div class="pk">
     <div class="pc rec"><span class="badge">Recomendado</span>
-      <h3>Completo</h3><div class="price">R$ 3.000 <small>valor único</small></div>
-      <p class="parc">R$ 1.500 para começar + R$ 1.500 com o app no ar</p>
+      <h3>Completo</h3>
       <ul class="ck">
         <li>Início com fotos grandes da coleção</li>
         <li>Categorias e vitrine em 1, 2 ou 4 bolsas por linha</li>
@@ -270,33 +277,19 @@ textarea:focus,.op:focus-within{outline:2px solid var(--acc);outline-offset:1px}
         <li>Busca e favoritos</li>
         <li>Cesta e pagamento da Nuvemshop (Pix, cartão, boleto)</li>
         <li>Botão para falar com a loja no WhatsApp</li>
-        <li>Eu coloco o app na App Store e no Google Play</li>
         <li>2 vezes para pedir mudanças depois de ver o app</li>
       </ul>
-      <button class="b1 dark" type="button" data-aprovar="Completo · R$ 3.000">Escolher o Completo</button></div>
+      <button class="b1 dark" type="button" data-aprovar="Completo">Quero o Completo</button></div>
     <div class="pc">
-      <h3>Enxuto</h3><div class="price">R$ 2.500 <small>valor único</small></div>
-      <p class="parc">R$ 1.250 para começar + R$ 1.250 com o app no ar</p>
+      <h3>Enxuto</h3>
       <ul class="ck">
         <li>Início, categorias, vitrine e produto</li>
         <li>Cesta e pagamento da Nuvemshop</li>
-        <li>Eu coloco o app na App Store e no Google Play</li>
         <li>1 vez para pedir mudanças</li>
         <li class="x">Sem busca, favoritos e botão do WhatsApp (dá para incluir depois)</li>
       </ul>
-      <button class="b2 dark" type="button" data-aprovar="Enxuto · R$ 2.500">Escolher o Enxuto</button></div>
-  </div>
-
-  <div class="box">
-    <h3>Quanto fica no 1º ano, tudo somado</h3>
-    <div class="tbl"><table>
-      <tr><td>App (pacote Completo)</td><td class="v">R$ 3.000</td></tr>
-      <tr><td>Taxa da Apple para o app aparecer na App Store<small>US$ 99 por ano, obrigatória para qualquer app. Eu crio a conta junto com você</small></td><td class="v">≈ R$ 550</td></tr>
-      <tr><td>Taxa do Google para o app aparecer no Google Play<small>US$ 25 uma vez só</small></td><td class="v">≈ R$ 140</td></tr>
-      <tr class="tot"><td>Total no 1º ano</td><td class="v">≈ R$ 3.700</td></tr>
-      <tr><td>Manutenção mensal (opcional)<small>só se quiserem; sem ela o app continua no ar</small></td><td class="v">+ R$ 200/mês</td></tr>
-    </table></div>
-    <p class="cap">Valores em reais aproximados, mudam com o dólar. O plano Nuvemshop vocês já pagam. O design (telas e ícones) é combinado à parte com o designer e não entra aqui.</p>
+      <p class="parc">Mais simples e mais em conta.</p>
+      <button class="b2 dark" type="button" data-aprovar="Enxuto">Quero o Enxuto</button></div>
   </div>
 
   <div class="box seg">
@@ -306,160 +299,49 @@ textarea:focus,.op:focus-within{outline:2px solid var(--acc);outline-offset:1px}
       <li>A <b>2ª metade só é paga quando o app estiver publicado</b> nas lojas.</li>
       <li>Se a Apple ou o Google pedirem mudanças para aprovar o app, <b>eu ajusto sem custo</b>.</li>
       <li><b>30 dias de correções grátis</b> depois do lançamento.</li>
-      <li>O app, os arquivos dele e as contas ficam <b>no nome da sua empresa</b>: se um dia eu parar, outro desenvolvedor continua.</li>
-      <li>Tudo por escrito: <b>contrato com tudo o que está incluso e as datas</b> e notícias toda semana pelo WhatsApp.</li>
+      <li>O app e as contas ficam <b>no nome da sua empresa</b>: se um dia eu parar, outro desenvolvedor continua.</li>
     </ul>
   </div>
+  <p class="cap">Fora do valor do app: as taxas da Apple (US$ 99 por ano) e do Google (US$ 25 uma vez só), cerca de R$ 700 no 1º ano, pagas direto a elas. O design (telas e ícones) é combinado à parte com o designer.</p>
+</section>
 
+<!-- 3. QUERO SEGUIR -->
+<section class="pg junto" id="aprovar-sec">
   <div id="aprovacao">
-    <h3>Aprovar a proposta</h3>
-    <p>Escolha o pacote e toque em Aprovar. Não cobra nada agora: eu te mando o contrato pelo WhatsApp em até 1 dia útil, e a entrada só é paga com ele assinado.</p>
+    <h3>Quero seguir</h3>
+    <p>Escolha o pacote e toque no botão. Não cobra nada: eu te chamo no WhatsApp para fechar o valor e depois mando o contrato.</p>
     <div class="esc" role="radiogroup" aria-label="Pacote">
-      <label><input type="radio" name="pacote" value="Completo · R$ 3.000" checked> <b>Completo</b><span>R$ 3.000</span></label>
-      <label><input type="radio" name="pacote" value="Enxuto · R$ 2.500"> <b>Enxuto</b><span>R$ 2.500</span></label>
+      <label><input type="radio" name="pacote" value="Completo" checked> <b>Completo</b><span>recomendado</span></label>
+      <label><input type="radio" name="pacote" value="Enxuto"> <b>Enxuto</b><span>mais simples</span></label>
     </div>
     <input id="anome" type="text" autocomplete="name" placeholder="Seu nome (opcional)" aria-label="Seu nome (opcional)">
-    <button class="b1" id="aprovar" type="button">Aprovar proposta</button>
+    <button class="b1" id="aprovar" type="button">Quero seguir com este pacote</button>
     <span id="amsg" role="status"></span>
     <div class="ou">
-      <a class="b2" data-whats href="https://wa.me/?text=Oi%2C%20vi%20a%20proposta%20do%20app%20e%20queria%20conversar%2015%20minutos.">💬 Prefiro conversar 15 min antes</a>
+      <a class="b2" data-whats href="https://wa.me/?text=Oi%2C%20vi%20a%20proposta%20do%20app%20e%20queria%20conversar%2015%20minutos.">💬 Prefiro conversar antes</a>
       <button class="b2" id="socio" type="button">↗ Mandar para o sócio</button>
     </div>
-    <p class="so-print">Para aprovar: responda no WhatsApp “Aprovo o pacote Completo” (ou Enxuto). Proposta válida até 28/12/2026.</p>
+    <p class="so-print">Para seguir: responda no WhatsApp “Quero seguir com o pacote Completo” (ou Enxuto). Proposta válida até 28/12/2026.</p>
   </div>
-  <span class="validade">Proposta válida até 28/12/2026</span>
-
-  <h3 style="margin-top:28px">Para depois do lançamento (opcional)</h3>
-  <div class="tbl"><table>
-    <tr><th>Função extra</th><th style="text-align:right">Valor</th></tr>
-    <tr><td>Avisos no celular da cliente (“nova coleção chegou”)</td><td class="v">R$ 400</td></tr>
-    <tr><td>Conta da cliente com login</td><td class="v">R$ 800</td></tr>
-    <tr><td>Cupons e promoções dentro do app</td><td class="v">R$ 500</td></tr>
-    <tr><td>“Avise-me quando chegar” para bolsas esgotadas</td><td class="v">R$ 300</td></tr>
-    <tr><td>Rastreio do pedido no app</td><td class="v">R$ 400</td></tr>
-  </table></div>
 </section>
 
-<!-- DÚVIDAS -->
-<section class="pg junto" id="duvidas">
+<!-- 4. DÚVIDAS (recolhidas) -->
+<section class="pg" id="duvidas">
   <p class="eyebrow">Dúvidas comuns</p>
-  <h2>Antes de decidir</h2>
   <div class="faq">
-    <div><b>Quando fica pronto?</b><p>Em 6 a 8 semanas, contadas a partir do dia em que chegam o design e os acessos (Nuvemshop e contas das lojas). Começando em dezembro, o app fica no ar entre o fim de janeiro e o começo de fevereiro de 2027.</p></div>
-    <div><b>E se eu não gostar?</b><p>Você vê o app no seu celular durante todo o trabalho e pede mudanças (2 vezes no Completo). A 2ª metade só é paga com o app publicado, e por 30 dias depois do lançamento eu corrijo qualquer erro sem custo.</p></div>
-    <div><b>Como pago?</b><p>Por Pix: metade na assinatura do contrato e metade quando o app estiver nas lojas. As taxas da Apple e do Google são pagas direto a elas, no cartão da empresa.</p></div>
-    <div><b>Tenho que pagar o design à parte?</b><p>O design (telas e ícones) é feito pelo designer e não entra neste valor; ele é combinado à parte. Eu monto o app seguindo o que ele entregar.</p></div>
-    <div><b>Depois do lançamento, quem cuida?</b><p>30 dias de suporte já estão incluídos. Depois, a manutenção é opcional (R$ 200/mês: atualizações que as lojas pedem, correções e pequenos ajustes). Sem ela o app continua no ar; quando a Apple ou o Google exigirem uma atualização (em geral 1 vez por ano), dá para contratar só aquele ajuste.</p></div>
-    <div><b>E se atrasar ou você sumir?</b><p>O prazo e o que está incluso ficam no contrato, e toda semana eu mando no WhatsApp o que ficou pronto, com o app para testar no seu celular. O app, os arquivos dele e as contas ficam no nome da sua empresa desde o 1º dia: nada fica preso comigo.</p></div>
-    <div><b>Por que esse valor, se app costuma ser caro?</b><p>Apps de loja feitos sob medida costumam custar a partir de R$ 15 mil. Aqui fica mais barato porque o pagamento, o estoque e os produtos já estão prontos na sua Nuvemshop e o design vem do designer: eu faço só o app e a ligação entre os dois.</p></div>
-    <div><b>Preciso entender de tecnologia?</b><p>Não. Na Nuvemshop basta tocar em “Autorizar” quando eu mandar o link (é como liberar um aplicativo no painel). As contas na Apple e no Google eu crio junto com você, numa chamada rápida.</p></div>
+    <div><b>Quanto custa?</b><p>Depende do pacote e do que vocês quiserem incluir. A gente fecha o valor numa conversa de 15 min no WhatsApp, sem compromisso.</p></div>
+    <div><b>Quando fica pronto?</b><p>Em 6 a 8 semanas, contadas a partir do dia em que chegam o design e os acessos. Começando em dezembro, o app fica no ar entre o fim de janeiro e o começo de fevereiro de 2027.</p></div>
+    <div><b>Como pago?</b><p>Por Pix: metade na assinatura do contrato e metade quando o app estiver nas lojas.</p></div>
+    <div><b>E se eu não gostar?</b><p>Você vê o app no seu celular durante todo o trabalho e pede mudanças. A 2ª metade só é paga com o app publicado, e por 30 dias depois do lançamento eu corrijo qualquer erro sem custo.</p></div>
+    <div><b>E se atrasar ou você sumir?</b><p>O prazo e o que está incluso ficam no contrato, e toda semana eu mando no WhatsApp o que ficou pronto. O app e as contas ficam no nome da sua empresa desde o 1º dia: nada fica preso comigo.</p></div>
+    <div><b>Depois do lançamento, quem cuida?</b><p>30 dias de suporte já estão incluídos. Depois, dá para ter manutenção mensal (opcional). Sem ela o app continua no ar.</p></div>
+    <div><b>Preciso entender de tecnologia?</b><p>Não. Na Nuvemshop basta tocar em “Autorizar” quando eu mandar o link. As contas na Apple e no Google eu crio junto com você, numa chamada rápida.</p></div>
   </div>
-</section>
-
-<!-- COMO FUNCIONA -->
-<section class="pg" id="fluxos">
-  <p class="eyebrow">Como o app vai funcionar</p>
-  <h2>O caminho da sua cliente, do início ao pedido</h2>
-  <ol class="passos">
-    <li><b>Abre o app</b><span>e vê a coleção em fotos grandes.</span></li>
-    <li><b>Encontra a bolsa</b><span>pelas categorias ou pela busca.</span></li>
-    <li><b>Escolhe a cor</b><span>e toca em Adicionar à cesta.</span></li>
-    <li><b>Paga</b><span>com Pix, cartão ou boleto, no pagamento da Nuvemshop.</span></li>
-    <li><b>Pedido no seu painel</b><span>da Nuvemshop, como uma venda do site.</span></li>
-    <li><b>Você só atualiza a Nuvemshop</b><span>produtos, preços e estoque mudam no app sozinhos.</span></li>
-  </ol>
-  <details class="extra" id="fluxodet"><summary><span><b>Ver o passo a passo em desenho</b> (melhor no computador)</span><span class="mais">Abrir</span></summary>
-    <div class="legend"><span><b></b> caminho principal</span><span><b class="d"></b> opcional / a definir</span><span>◆ escolha da cliente</span></div>
-    <div id="flows"></div>
-  </details>
-</section>
-
-<!-- PRAZO E PRÓXIMOS PASSOS -->
-<section class="pg" id="prazo">
-  <p class="eyebrow">Prazo</p>
-  <h2>6 a 8 semanas até as lojas</h2>
-  <p class="lead">Contadas a partir do dia em que chegam o design e os acessos. Começando em dezembro, o app fica no ar entre o fim de janeiro e o começo de fevereiro de 2027.</p>
-  <div class="tl">
-    <div class="st"><div class="w">Semana 1</div><div class="dot"></div><div class="t"><h3>Base</h3><p>App ligado à Nuvemshop, já mostrando produtos, fotos e estoque.</p></div></div>
-    <div class="st"><div class="w">Semanas 2–4</div><div class="dot"></div><div class="t"><h3>Telas</h3><p>Início, categorias, produto, busca, favoritos e cesta, seguindo o design. Você acompanha pelo celular.</p></div></div>
-    <div class="st"><div class="w">Semana 5</div><div class="dot"></div><div class="t"><h3>Pagamento e testes</h3><p>Compra de teste do começo ao fim e as mudanças que você pedir.</p></div></div>
-    <div class="st"><div class="w">Semanas 6–8</div><div class="dot"></div><div class="t"><h3>App nas lojas</h3><p>Eu envio para a App Store e o Google Play. A Apple e o Google revisam o app em alguns dias a 2 semanas.</p></div></div>
-  </div>
-  <p class="eyebrow" style="margin-top:24px">Próximos passos</p>
-  <div class="steps">
-    <div class="card"><div class="k">1</div><h3>Aprovar</h3><p>Um toque no botão Aprovar (ou uma mensagem no WhatsApp).</p></div>
-    <div class="card"><div class="k">2</div><h3>Contrato</h3><p>Eu mando em até 1 dia útil. Assinatura e 50% de entrada.</p></div>
-    <div class="card"><div class="k">3</div><h3>Acessos e design</h3><p>Liberação da Nuvemshop, contas das lojas e telas do designer.</p></div>
-    <div class="card"><div class="k">4</div><h3>App no ar</h3><p>Em 6 a 8 semanas, nas duas lojas.</p></div>
-  </div>
-  <div class="acts"><a class="b1 dark" href="#aprovacao">Aprovar proposta</a><a class="bw" data-whats href="https://wa.me/?text=Oi%2C%20vi%20a%20proposta%20do%20app%20e%20queria%20conversar%2015%20minutos.">💬 Conversar 15 min</a></div>
-</section>
-
-<!-- PERGUNTAS -->
-<section class="pg" id="perguntas">
-  <p class="eyebrow">Opcional</p>
-  <h2>Quer adiantar? 8 perguntas rápidas</h2>
-  <p class="lead">Não é obrigatório para aprovar. Com estas respostas eu já começo com tudo certo. Leva uns 3 minutos e dá para pular o que não souber.</p>
-  <div class="how"><b>Como responder:</b> marque aqui mesmo e toque em <b>Enviar respostas</b>. Se preferir, toque em <b>Copiar</b> e cole no WhatsApp.</div>
-  <label class="q" style="display:block"><span class="qt">Seu nome</span><input id="nome" type="text" autocomplete="name" placeholder="Como posso te chamar" style="width:100%;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--ink)"></label>
-  <div id="qs"></div>
   <p class="foot" style="margin-top:22px">Projeto Vitrine · proposta válida até 28/12/2026</p>
-  <div class="send"><button class="btn" id="enviar" type="button">Enviar respostas</button><button class="btn sec" id="copiar" type="button">Copiar</button><span id="msg" role="status">Toque em Enviar quando terminar.</span></div>
 </section>
 
 </div>
 <script>
-/* ---------- Perguntas ---------- */
-const Q = [
- {tema:"O negócio"},
- {ess:1, t:"O que vocês mais esperam do app?", ops:["Vender mais","Fidelizar clientes","Fortalecer a marca","Tudo isso"]},
- {t:"Hoje, onde vocês mais vendem?", ops:["Site Nuvemshop","Instagram","WhatsApp","Loja física"], multi:1},
- {t:"Quantos pedidos por mês, mais ou menos?", ops:["Até 50","50 a 200","Mais de 200"]},
- {t:"Tem algum app de outra marca que vocês gostam? Qual?", txt:1},
- {tema:"Sua Nuvemshop"},
- {ess:1, t:"Quem cuida da conta da Nuvemshop e pode autorizar o app a ler os produtos? (é uma liberação no painel)", txt:1},
- {ess:1, t:"Quantos produtos e categorias, mais ou menos? Usam variação de cor?", txt:1},
- {t:"As fotos estão em boa resolução para tela cheia?", ops:["Sim","Parte delas","Ainda não"]},
- {t:"Formas de pagamento que usam:", ops:["Pix","Cartão","Boleto"], multi:1},
- {t:"Usam cupons ou promoções que precisam aparecer no app?", ops:["Sim","Não"]},
- {tema:"O que o app faz"},
- {ess:1, t:"Como a cliente finaliza a compra?", ops:["Pagamento da Nuvemshop","WhatsApp com a cesta","Os dois"]},
- {ess:1, t:"O que precisa estar no lançamento?", ops:["Busca","Favoritos","Botão WhatsApp","Avisos no celular","Conta com login"], multi:1},
- {t:"Algo essencial que não apareceu nesta proposta?", txt:1},
- {tema:"Design e estilo"},
- {t:"Estilo preferido:", ops:["Minimalista (foto grande, pouco texto)","Moderno (cards, ícones com borda, cor)","Misto"]},
- {t:"Menu do app:", ops:["Barra embaixo (início, busca, favoritos, cesta)","Menu lateral"]},
- {t:"Quem faz o design e quando entrega? Em qual programa (ex.: Figma)?", txt:1},
- {t:"O design vai incluir ícone do app e tela de abertura?", ops:["Sim","Não","Não sei"]},
- {tema:"Lojas de aplicativo"},
- {ess:1, t:"As contas Apple e Google ficarão em nome de:", ops:["Empresa (CNPJ)","Pessoa física","Já existem"]},
- {t:"A empresa tem número D-U-N-S? (um cadastro gratuito que a Apple pede para contas de empresa; eu ajudo a tirar)", ops:["Sim","Não","Não sei"]},
- {t:"Já existe política de privacidade publicada? (as duas lojas exigem)", ops:["Sim","Não"]},
- {tema:"Prazo e combinados"},
- {ess:1, t:"Há uma data desejada para o lançamento (campanha, data especial)?", txt:1},
- {ess:1, t:"Pacote de interesse:", ops:["Completo R$ 3.000","Enxuto R$ 2.500","Quero conversar"]},
- {t:"Interesse na manutenção mensal (R$ 200/mês)?", ops:["Sim","Decidir depois"]},
- {t:"Posso mostrar o app no meu portfólio (imagens, sem dados da empresa)?", ops:["Sim","Não"]}
-];
-const L = "ABCDEFG";
-// Essenciais (o que muda preço e prazo) primeiro; o resto fica num bloco opcional.
-let n = 0;
-const qHtml = q => {
-  n++; q.n = n;
-  const corpo = q.txt
-    ? `<textarea id="q${n}" aria-label="Resposta ${n}" placeholder="Sua resposta"></textarea>`
-    : `<div class="ops" role="group" aria-label="Pergunta ${n}">${q.ops.map((o,i)=>
-        `<label class="op"><input type="${q.multi?"checkbox":"radio"}" name="q${n}" value="${L[i]}"> <span class="l">${L[i]}</span> ${o}</label>`).join("")}${q.multi?`<span class="multi">pode marcar mais de uma</span>`:""}</div>`;
-  return `<div class="q"><div class="qn">${n}</div><div class="qt">${q.t}</div>${corpo}</div>`;
-};
-const ess = Q.filter(q => q.ess).map(qHtml).join("");
-let extra = "", tema = "", nExtra = 0;
-Q.forEach(q => { if (q.tema) { tema = q.tema; return; } if (q.ess) return;
-  if (tema) { extra += `<div class="tema">${tema}</div>`; tema = ""; } extra += qHtml(q); nExtra++; });
-document.getElementById("qs").innerHTML = ess +
-  `<details class="extra"><summary><span><b>Quer adiantar?</b> ${nExtra} perguntas opcionais</span><span class="mais">Abrir</span></summary>
-   <p class="lead" style="margin:10px 0 0">Se preferir, respondemos juntos depois da assinatura.</p>${extra}</details>`;
-
 // 📨 Envio por e-mail (FormSubmit). DESTINO: o e-mail ou o código que o FormSubmit dá após a 1ª confirmação.
 const DESTINO = "msamuelmuniz@gmail.com";
 // 💬 WhatsApp: coloque aqui o número com DDI+DDD, só dígitos (ex.: "5511900000000"). Vazio = o WhatsApp abre e a pessoa escolhe a conversa.
@@ -476,181 +358,35 @@ async function envia(dados){
   if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status);
   return "ok";
 }
-function respostas(){
-  const linhas = ["Respostas · Projeto Vitrine"];
-  const nome = document.getElementById("nome").value.trim();
-  if (nome) linhas.push("Nome: " + nome);
-  Q.filter(q=>q.n).sort((a,b)=>a.n-b.n).forEach(q => {
-    let r;
-    if (q.txt) r = document.getElementById("q"+q.n).value.trim();
-    else r = [...document.querySelectorAll(`input[name=q${q.n}]:checked`)].map(i=>`${i.value} (${q.ops[L.indexOf(i.value)]})`).join(", ");
-    if (!r && !q.ess) return;
-    linhas.push(`${q.n}. ${q.t}\n   → ${r || "—"}`);
-  });
-  return linhas.join("\n");
-}
 
-/* ---------- Aprovar (2 toques: escolher pacote → Aprovar) ---------- */
-const pacote = () => (document.querySelector("input[name=pacote]:checked")||{}).value || "Completo · R$ 3.000";
+/* ---------- Quero seguir (2 toques: escolher pacote → botão) ---------- */
+const pacote = () => (document.querySelector("input[name=pacote]:checked")||{}).value || "Completo";
 document.querySelectorAll("[data-aprovar]").forEach(b => b.addEventListener("click", () => {
   const v = b.dataset.aprovar; document.querySelectorAll("input[name=pacote]").forEach(i => i.checked = i.value === v);
   document.getElementById("aprovacao").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
 }));
 document.getElementById("aprovar").addEventListener("click", async () => {
   const b = document.getElementById("aprovar"), msg = document.getElementById("amsg"), p = pacote();
-  const nome = document.getElementById("anome").value.trim() || document.getElementById("nome").value.trim();
-  const viaWhats = `<a href="${wa("Aprovo a proposta do app: pacote " + p + ".")}" target="_blank" rel="noopener">enviar pelo WhatsApp</a>`;
+  const nome = document.getElementById("anome").value.trim();
+  const viaWhats = `<a href="${wa("Quero seguir com a proposta do app: pacote " + p + ".")}" target="_blank" rel="noopener">enviar pelo WhatsApp</a>`;
   b.disabled = true; msg.textContent = "Enviando…";
   try {
-    const st = await envia({ _subject:"✅ Proposta aprovada · Projeto Vitrine · " + p, aprovacao:"Proposta APROVADA", pacote:p,
-      nome: nome || "(sem nome)", respostas: respostas() });
+    const st = await envia({ _subject:"✅ Quero seguir (aprovação) · Projeto Vitrine · " + p, aprovacao:"Cliente quer seguir — fechar valor", pacote:p, nome: nome || "(sem nome)" });
     if (st === "ativar") { b.disabled = false; msg.innerHTML = "Falta só um detalhe do meu lado. Por enquanto, toque para " + viaWhats + "."; return; }
-    b.textContent = "Aprovado ✓";
-    msg.innerHTML = "Recebi sua aprovação do pacote <b>" + p + "</b>. Obrigado! Te mando o contrato pelo WhatsApp em até 1 dia útil.";
+    b.textContent = "Recebido ✓";
+    msg.innerHTML = "Recebi! Pacote <b>" + p + "</b>. Te chamo no WhatsApp em até 1 dia útil para fechar o valor.";
   } catch (e) {
     console.warn("aprovar:", e);
     b.disabled = false; msg.innerHTML = "Não consegui enviar agora. Toque para " + viaWhats + ".";
   }
 });
 document.getElementById("socio").addEventListener("click", async () => {
-  const msg = document.getElementById("amsg"), url = location.href.split("#")[0];
-  const txt = "Proposta do app da loja: Completo R$ 3.000 (ou Enxuto R$ 2.500), 50% para começar e 50% com o app publicado. Taxas Apple/Google ≈ R$ 700 no 1º ano. Pronto em 6 a 8 semanas. Veja: " + url;
+  const url = location.href.split("#")[0];
+  const txt = "Proposta do app da loja (iPhone e Android, ligado à Nuvemshop): pacotes Completo ou Enxuto, valor a combinar numa conversa de 15 min, 50% para começar e 50% com o app publicado. Pronto em 6 a 8 semanas. Veja: " + url;
   if (navigator.share) { try { await navigator.share({ title:"Projeto Vitrine", text: txt }); return; } catch(e) { if (e.name === "AbortError") return; } }
   location.href = wa(txt);
 });
-
-/* ---------- Respostas ---------- */
-document.getElementById("enviar").addEventListener("click", async () => {
-  const b = document.getElementById("enviar"), msg = document.getElementById("msg");
-  if (!DESTINO) { msg.textContent = "Envio ainda não configurado: use Copiar e cole no WhatsApp."; return; }
-  const vazias = Q.filter(q=>q.ess).filter(q => q.txt ? !document.getElementById("q"+q.n).value.trim()
-                   : !document.querySelector(`input[name=q${q.n}]:checked`)).length;
-  if (vazias && !confirm(vazias === 1 ? "1 das 8 perguntas principais ficou sem resposta. Enviar assim mesmo?"
-                                      : vazias + " das 8 perguntas principais ficaram sem resposta. Enviar assim mesmo?")) return;
-  b.disabled = true; msg.textContent = "Enviando…";
-  try {
-    const st = await envia({ _subject:"Respostas · Projeto Vitrine", nome: document.getElementById("nome").value.trim() || "(sem nome)", respostas: respostas() });
-    if (st === "ativar") { b.disabled = false; msg.textContent = "Quase lá: falta ativar o envio. Por enquanto, toque em Copiar e cole no WhatsApp."; return; }
-    b.textContent = "Enviado ✓"; msg.textContent = "Recebi suas respostas, obrigado! Em breve mando a proposta final.";
-  } catch (e) {
-    console.warn("envio:", e);
-    b.disabled = false; msg.textContent = "Não consegui enviar agora. Toque em Copiar e cole no WhatsApp.";
-  }
-});
-document.getElementById("copiar").addEventListener("click", () => {
-  const txt = respostas(), msg = document.getElementById("msg");
-  const falha = () => { const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); msg.textContent="Selecionei o texto: use Copiar do celular."; };
-  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>{ msg.textContent="Copiado! Agora é só colar no WhatsApp."; }, falha); else falha();
-});
-// Na impressão, abre os fluxogramas recolhidos
-addEventListener("beforeprint", () => { const d = document.getElementById("fluxodet"); if (d) d.open = true; });
-
-/* ---------- Fluxos (SVG limpo) ---------- */
-const F = [
- {t:"Visão geral", d:"A cliente abre o app, encontra a bolsa, coloca na cesta e paga. O pedido aparece no seu painel Nuvemshop.",
-  nos:[
-   {k:'p',x:80,y:130,w:120,h:52,txt:"Abre o app"},
-   {k:'s',x:240,y:130,w:150,h:68,txt:"Início\nfotos da coleção"},
-   {k:'s',x:420,y:70,w:150,h:58,txt:"Categorias"},
-   {k:'s',x:420,y:195,w:150,h:58,txt:"Busca"},
-   {k:'s',x:600,y:130,w:150,h:68,txt:"Grade\n1 · 2 · 4 colunas"},
-   {k:'s',x:790,y:130,w:170,h:74,txt:"Produto\nfotos, cor, preço"},
-   {k:'s',x:790,y:405,w:150,h:68,txt:"Cesta\nitens + total"},
-   {k:'d',x:590,y:405,w:170,h:110,txt:"Como\nfinalizar?"},
-   {k:'a',x:360,y:335,w:210,h:62,txt:"Checkout Nuvemshop\nPix, cartão, boleto"},
-   {k:'a',x:360,y:480,w:210,h:62,txt:"WhatsApp da loja\ncom a cesta pronta",dash:1},
-   {k:'p',x:105,y:405,w:170,h:66,txt:"Pedido no seu\npainel Nuvemshop"},
-   {k:'a',x:925,y:262,w:130,h:56,txt:"♡ Favoritos",dash:1},
-   {k:'n',x:220,y:262,w:230,h:58,txt:"Você cadastra na Nuvemshop\ne aparece no app sozinho"}],
-  setas:[[0,'r',1,'l',{}],[1,'r',2,'l',{via:[[325,130],[325,70]]}],[1,'r',3,'l',{via:[[325,130],[325,195]]}],
-   [2,'r',4,'l',{via:[[515,70],[515,130]]}],[3,'r',4,'l',{via:[[515,195],[515,130]]}],[4,'r',5,'l',{}],
-   [5,'r',11,'t',{dash:1,via:[[925,130]]}],[5,'b',6,'t',{rot:"Adicionar"}],[6,'l',7,'r',{}],
-   [7,'t',8,'r',{rot:"Checkout",via:[[590,335]]}],[7,'b',9,'r',{dash:1,rot:"WhatsApp",via:[[590,480]]}],
-   [8,'l',10,'r',{via:[[225,335],[225,405]]}],[9,'l',10,'r',{dash:1,via:[[225,480],[225,405]]}],[12,'r',4,'b',{dash:1,via:[[600,262]]}]]},
- {t:"Encontrar a bolsa", d:"Quem já sabe o que quer usa a busca; quem quer passear escolhe uma categoria. A grade muda entre 1, 2 ou 4 colunas.",
-  nos:[
-   {k:'p',x:75,y:285,w:120,h:52,txt:"Abre o app"},
-   {k:'s',x:230,y:285,w:150,h:70,txt:"Início\nfotos da coleção"},
-   {k:'d',x:400,y:285,w:160,h:110,txt:"Sabe o\nque quer?"},
-   {k:'s',x:570,y:160,w:165,h:64,txt:"Busca"},
-   {k:'s',x:570,y:410,w:165,h:64,txt:"Categorias"},
-   {k:'s',x:760,y:285,w:160,h:70,txt:"Grade de\nprodutos"},
-   {k:'a',x:760,y:455,w:170,h:58,txt:"Troca a grade\n1 · 2 · 4 colunas",dash:1},
-   {k:'a',x:900,y:140,w:150,h:56,txt:"Filtros\ncor, preço",dash:1},
-   {k:'p',x:925,y:285,w:120,h:56,txt:"Abre o\nproduto"},
-   {k:'n',x:570,y:50,w:250,h:52,txt:"Nada encontrado?\naviso + sugestões"}],
-  setas:[[0,'r',1,'l',{}],[1,'r',2,'l',{}],[2,'t',3,'l',{rot:"Sim",via:[[400,160]]}],[2,'b',4,'l',{rot:"Não",via:[[400,410]]}],
-   [3,'b',5,'l',{via:[[570,285]]}],[4,'t',5,'l',{via:[[570,285]]}],[5,'r',8,'l',{}],[5,'b',6,'t',{dash:1}],
-   [5,'t',7,'l',{dash:1,via:[[760,140]]}],[3,'t',9,'b',{dash:1}]]},
- {t:"Escolher e colocar na cesta", d:"Na página do produto ela vê as fotos, escolhe a cor e adiciona. Se estiver esgotado, o botão fica desligado.",
-  nos:[
-   {k:'s',x:110,y:285,w:165,h:74,txt:"Produto\nfotos grandes"},
-   {k:'a',x:295,y:285,w:150,h:58,txt:"Escolhe a cor"},
-   {k:'d',x:475,y:285,w:165,h:110,txt:"Tem\nestoque?"},
-   {k:'a',x:660,y:285,w:160,h:58,txt:"Toca\nADICIONAR"},
-   {k:'p',x:865,y:285,w:180,h:66,txt:"Cesta atualizada\n+1 no ícone"},
-   {k:'n',x:475,y:470,w:240,h:58,txt:"Esgotado\nbotão desligado"},
-   {k:'a',x:295,y:120,w:150,h:54,txt:"♡ Favoritar",dash:1},
-   {k:'a',x:660,y:120,w:190,h:58,txt:"Compartilhar\n(opcional)",dash:1}],
-  setas:[[0,'r',1,'l',{}],[1,'r',2,'l',{}],[2,'r',3,'l',{rot:"Sim"}],[2,'b',5,'t',{dash:1,rot:"Não"}],[3,'r',4,'l',{}],
-   [0,'t',6,'l',{dash:1,via:[[110,120]]}],[3,'t',7,'b',{dash:1}]]},
- {t:"Finalizar a compra", d:"Pelo checkout da Nuvemshop ela paga com Pix, cartão ou boleto e o pedido cai no seu painel. Se preferir, a cesta também pode ir pronta para o seu WhatsApp.",
-  nos:[
-   {k:'s',x:100,y:285,w:150,h:70,txt:"Cesta\nitens + total"},
-   {k:'a',x:270,y:285,w:150,h:58,txt:"Toca\nCONTINUAR"},
-   {k:'d',x:455,y:285,w:180,h:118,txt:"Qual caminho?\n(você escolhe)"},
-   {k:'s',x:670,y:165,w:200,h:74,txt:"Checkout Nuvemshop\ndentro do app"},
-   {k:'a',x:880,y:165,w:170,h:66,txt:"Paga: Pix, cartão,\nboleto + frete"},
-   {k:'p',x:880,y:330,w:170,h:62,txt:"Pedido no seu\npainel Nuvemshop"},
-   {k:'s',x:670,y:430,w:205,h:74,txt:"WhatsApp da loja\nmensagem com a cesta",dash:1},
-   {k:'a',x:880,y:470,w:170,h:62,txt:"Vocês fecham a\nvenda na conversa",dash:1},
-   {k:'n',x:240,y:460,w:250,h:70,txt:"Dados do cartão ficam\ncom a Nuvemshop\n(o app não guarda)"}],
-  setas:[[0,'r',1,'l',{}],[1,'r',2,'l',{}],[2,'t',3,'l',{rot:"Checkout",via:[[455,165]]}],[3,'r',4,'l',{}],[4,'b',5,'t',{}],
-   [2,'b',6,'l',{dash:1,rot:"WhatsApp",via:[[455,430]]}],[6,'r',7,'l',{dash:1,via:[[784,430],[784,470]]}]]},
- {t:"Atualizar a loja", d:"Vocês não mexem no app: basta cadastrar e editar na Nuvemshop como já fazem. Novidades, preços e estoque chegam ao app sozinhos.",
-  nos:[
-   {k:'p',x:85,y:285,w:130,h:58,txt:"Sua equipe"},
-   {k:'a',x:290,y:285,w:200,h:84,txt:"Cadastra produto,\nfotos e preço\nna Nuvemshop"},
-   {k:'a',x:525,y:285,w:190,h:66,txt:"App busca as\nnovidades"},
-   {k:'s',x:780,y:285,w:220,h:76,txt:"Aparece no app\nsem nova versão"},
-   {k:'n',x:780,y:465,w:240,h:60,txt:"Fase 2: notificação\n'Nova coleção chegou'"},
-   {k:'n',x:525,y:115,w:240,h:56,txt:"Estoque e preço\nmudam no app também"}],
-  setas:[[0,'r',1,'l',{}],[1,'r',2,'l',{}],[2,'r',3,'l',{}],[3,'b',4,'t',{dash:1}],[2,'t',5,'b',{dash:1}]]}
-];
-const NS = "http://www.w3.org/2000/svg";
-const C = {acc:"#8c2f4b", ink:"#1b1d24", mut:"#5d6170", soft:"#f6e9ee", line:"#cfccc5", ok:"#e5f1ec"};
-function el(tag, at, pai){ const e=document.createElementNS(NS,tag); for(const k in at) e.setAttribute(k,at[k]); pai.appendChild(e); return e; }
-function ancora(n,l){ return ({l:[n.x-n.w/2,n.y],r:[n.x+n.w/2,n.y],t:[n.x,n.y-n.h/2],b:[n.x,n.y+n.h/2]})[l]; }
-function desenha(f){
-  const svg = document.createElementNS(NS,"svg");
-  svg.setAttribute("viewBox","0 0 1000 570"); svg.setAttribute("role","img"); svg.setAttribute("aria-label","Fluxo: "+f.t);
-  const defs = el("defs",{},svg);
-  [["a",C.acc],["m",C.mut]].forEach(([id,cor])=>{ const m=el("marker",{id:"ar"+id+f.i,viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:7,markerHeight:7,orient:"auto-start-reverse"},defs); el("path",{d:"M0 0L10 5L0 10z",fill:cor},m); });
-  f.setas.forEach(([a,la,b,lb,o])=>{
-    const pts=[ancora(f.nos[a],la),...(o.via||[]),ancora(f.nos[b],lb)];
-    el("polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:o.dash?C.mut:C.acc,"stroke-width":o.dash?1.6:2.4,"stroke-dasharray":o.dash?"7 6":"","stroke-linejoin":"round","marker-end":`url(#ar${o.dash?"m":"a"}${f.i})`},svg);
-    if(o.rot){ const [sx,sy]=pts[0],[nx,ny]=pts[1]; const v=Math.abs(nx-sx)<Math.abs(ny-sy);
-      const t=el("text",{x:v?(sx+nx)/2+8:(sx+nx)/2,y:v?(sy+ny)/2+4:(sy+ny)/2-8,"text-anchor":v?"start":"middle","font-size":13,"font-weight":600,fill:o.dash?C.mut:C.acc,"font-family":"Inter, sans-serif"},svg); t.textContent=o.rot; }
-  });
-  f.nos.forEach(n=>{
-    const x=n.x-n.w/2,y=n.y-n.h/2, dash=n.dash?"6 5":"";
-    if(n.k==='d') el("polygon",{points:`${n.x},${y} ${n.x+n.w/2},${n.y} ${n.x},${y+n.h} ${x},${n.y}`,fill:"#fff",stroke:C.ink,"stroke-width":1.6},svg);
-    else if(n.k==='p') el("rect",{x,y,width:n.w,height:n.h,rx:n.h/2,fill:C.acc,stroke:C.acc},svg);
-    else if(n.k==='s') el("rect",{x,y,width:n.w,height:n.h,rx:18,fill:n.dash?"#fff":C.soft,stroke:n.dash?C.mut:C.acc,"stroke-width":1.6,"stroke-dasharray":dash},svg);
-    else if(n.k==='n') el("rect",{x,y,width:n.w,height:n.h,rx:12,fill:C.ok,stroke:"#9cc3b5","stroke-width":1.2,"stroke-dasharray":"5 4"},svg);
-    else el("rect",{x,y,width:n.w,height:n.h,rx:10,fill:"#fff",stroke:n.dash?C.mut:C.ink,"stroke-width":1.5,"stroke-dasharray":dash},svg);
-    const ls=n.txt.split("\n"), lh=17, y0=n.y-(ls.length-1)*lh/2+5;
-    ls.forEach((s,i)=>{ const t=el("text",{x:n.x,y:y0+i*lh,"text-anchor":"middle","font-family":"Inter, sans-serif","font-size":i?12.5:14,"font-weight":i?400:600,fill:n.k==='p'?"#fff":(i?C.mut:C.ink)},svg); t.textContent=s; });
-  });
-  return svg;
-}
-const box=document.getElementById("flows");
-F.forEach((f,i)=>{ f.i=i;
-  const d=document.createElement("div"); d.className="flow";
-  d.innerHTML=`<div class="head">${i?`<span class="n">${i}</span>`:""}<h3>${f.t}</h3></div><p>${f.d}</p><div class="svgbox"></div>`;
-  d.querySelector(".svgbox").appendChild(desenha(f)); box.appendChild(d);
-});
-
+addEventListener("beforeprint", () => { const d = document.getElementById("faqdet"); if (d) d.open = true; });
 </script>
 </body>
 </html>
